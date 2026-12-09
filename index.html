@@ -2,7 +2,10 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="img/feliz.png">
 <title>Dudu para Windows</title>
 <meta name="claude:search" content="Site de apresentação do Dudu, um assistente de desktop para Windows com um cachorro tricolor que mora numa ilha preta no topo da tela. A ilha funciona na página, com abas de início, conversa, agenda, foco, música, notícias, apps, controles e hábitos, além de uma galeria que rola para o lado, os widgets coloridos, as roupas do mascote, privacidade, instalação, preço e dúvidas. Segue o estilo das páginas de produto da Apple, com títulos grandes e transições ao rolar.">
 <meta name="description" content="Dudu: o cachorro que mora no topo da sua tela. Diga Ei, Dudu e ele anota, lembra, toca música e cuida do seu dia no Windows.">
@@ -53,7 +56,9 @@ button{font:inherit}
 .js .rv{opacity:0;transform:translateY(42px);transition:opacity 1s var(--o),transform 1.2s var(--o);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
 /* navegação de vidro */
-.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav{position:sticky;top:0;z-index:30}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);transition:background .3s}
+.nav.open::before{background:var(--bg)}
 .nav .wrap{display:flex;align-items:center;gap:14px;height:52px;padding:0 max(5vw,20px)}
 .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px;text-decoration:none;letter-spacing:-.02em}
 .logo img{width:30px;height:25px}
@@ -74,6 +79,8 @@ button{font:inherit}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
 .stage{position:absolute;top:0;left:50%;width:720px;transform-origin:top center;transform:translateX(-50%) scale(var(--s,1))}
 .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px;color:rgba(255,255,255,.85)}
+.h-t{display:none}
+@media(hover:none){.h-m{display:none}.h-t{display:inline}}
 .hw{position:absolute;bottom:7%;display:none;transform-origin:bottom center}
 .hw-l{left:3%}
 .hw-r{right:3%}
@@ -454,8 +461,176 @@ footer{background:var(--tint);color:var(--soft);font-size:12.5px;line-height:1.5
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px}
 footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
 .sample{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+/* ===================== celular ===================== */
+html{-webkit-tap-highlight-color:transparent}
+button,a,.tile,.vs{touch-action:manipulation}
+.mbtn{display:none;width:40px;height:40px;border:0;background:none;color:var(--ink);cursor:pointer;position:relative;margin-right:-8px}
+.mbtn span{position:absolute;left:12px;width:16px;height:1.5px;border-radius:1px;background:currentColor;transition:transform .45s var(--e)}
+.mbtn span:first-child{top:16px}
+.mbtn span:last-child{top:23px}
+.nav.open .mbtn span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.nav.open .mbtn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.buybar{display:none}
+@media(max-width:900px){
+ .mbtn{display:block}
+ .links{display:flex;position:fixed;top:52px;left:0;right:0;bottom:0;flex-direction:column;gap:0;margin:0;padding:12px max(6vw,24px) 40px;background:var(--bg);overflow:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--e),visibility .3s}
+ .links a{font-size:26px;font-weight:600;letter-spacing:-.02em;color:var(--ink);padding:12px 0;border-radius:0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .5s var(--e)}
+ .nav.open .links{opacity:1;visibility:visible;transform:none}
+ .nav.open .links a{opacity:1;transform:none}
+ .nav.open .links a:nth-child(2){transition-delay:.03s}.nav.open .links a:nth-child(3){transition-delay:.06s}.nav.open .links a:nth-child(4){transition-delay:.09s}.nav.open .links a:nth-child(5){transition-delay:.12s}.nav.open .links a:nth-child(6){transition-delay:.15s}.nav.open .links a:nth-child(7){transition-delay:.18s}.nav.open .links a:nth-child(8){transition-delay:.21s}
+ .nav .btn{margin-left:auto}
+ .buybar{display:flex;position:fixed;z-index:25;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:22px;background:rgba(22,22,23,.82);color:#F5F5F7;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 12px 40px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);transform:translateY(calc(100% + 30px));transition:transform .6s var(--e)}
+ .buybar.on{transform:none}
+ .buybar img{width:38px;height:32px;flex:none}
+ .buybar b{display:block;font-size:15px;font-weight:600;line-height:1.2}
+ .buybar small{display:block;font-size:12.5px;color:#A1A1A6}
+ .buybar .btn{margin-left:auto;min-height:40px;padding:0 18px;font-size:15px;background:#F5A25D;color:#1D1D1F}
+ footer{padding-bottom:110px!important}
+}
+@media(hover:none){.gc:hover,.dog:hover{transform:none}.tile:hover{filter:none}.apg button:hover i{transform:none}.hc .mn{display:grid}}
+@media(max-width:640px){
+ .band{padding-block:64px}
+ body{font-size:16px}
+ .lead{font-size:18px}
+ .hero .pet{width:64px;height:54px}
+ .acts{flex-direction:column;gap:10px}
+ .acts .btn{width:100%;max-width:340px}
+ /* a tela do herói vira um palco simples, com a ilha em tamanho real */
+ .screen{height:auto!important;aspect-ratio:auto;min-height:0;border-width:6px;border-radius:24px 24px 0 0;padding:12px 8px 52px}
+ .stage{position:relative;left:auto;width:auto;transform:none}
+ .tbox{height:auto}
+ .tbox .isl{transform:none;flex:1}
+ .chiprow{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px)}
+ .chiprow::-webkit-scrollbar{display:none}
+ .chiprow button{flex:none}
+ .tstage{margin-top:36px}
+ .tcap{margin-top:20px;min-height:7em}
+ .tcap p{font-size:17px}
+ /* ilha vertical */
+ .isl{width:100%;height:auto;border-radius:0 0 28px 28px;padding:10px 12px 6px;grid-template-rows:auto auto auto}
+ .tbox .isl{border-radius:28px}
+ .js .isl.opening{animation-name:openm}
+ @keyframes openm{from{clip-path:inset(0 30% 86% 30% round 0 0 20px 20px)}to{clip-path:inset(0 0 0 0 round 0 0 28px 28px)}}
+ .isl[data-t=inicio] .bar{height:40px}
+ .bd{gap:7px}.bd b{font-size:30px}.bd span{font-size:13px}.bd small{font-size:12px}
+ .bt{font-size:25px;right:36px}
+ .isl[data-t=inicio] .face{transform:scale(1.15)}
+ .panes{min-height:0}
+ .pane{position:relative;inset:auto}
+ .toast{white-space:normal;width:max-content;max-width:92%;text-align:center;bottom:8px}
+ .tabs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 14px),transparent);padding:0 6px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tb{flex:none;min-width:38px;height:36px}
+ .tind{height:36px;margin-top:-18px}
+ .nav2{height:44px;grid-template-columns:34px minmax(0,1fr) 34px}
+ /* Início */
+ .home{grid-template-columns:1fr 1fr;grid-template-rows:156px 128px;height:auto}
+ .t-radio{grid-column:1/-1;grid-row:1}
+ .tile .num{font-size:34px}
+ /* Dudu */
+ .ask2{height:auto;gap:12px;padding:4px 2px 2px}
+ .ask2 .a{font-size:20px;margin:6px 0}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-2px}
+ .chips::-webkit-scrollbar{display:none}
+ .c2{flex:none;height:34px;padding:0 14px;border-radius:17px;font-size:13px}
+ .askf{height:44px;border-radius:22px}
+ .askf input,.tin{font-size:16px}
+ .mic{width:36px;height:36px}
+ /* Agenda */
+ .ag{height:auto;gap:12px}
+ .head2{flex-wrap:wrap}
+ .day{display:grid;gap:8px;height:auto}
+ .ev2{position:static;width:auto!important;height:auto;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:14px}
+ .ev2 b{font-size:14.5px}
+ .ev2.rem{flex-direction:row-reverse}
+ .nowl,.hrs2{display:none}
+ .mon{grid-template-columns:1fr;height:auto;gap:12px}
+ .cal{order:-1;gap:3px}
+ .cal button{height:36px;border-radius:18px;font-size:14px}
+ .cal .dt{bottom:3px}
+ .mday ul{font-size:14px}
+ /* Foco */
+ .fo{grid-template-columns:1fr;justify-items:center;text-align:center;height:auto;gap:12px;padding:12px 10px 8px;background:radial-gradient(70% 45% at 50% 22%,rgba(106,59,216,.5),transparent 72%)}
+ .fo>div{width:100%}
+ .fr{width:150px;height:150px}
+ .rg{text-align:left}
+ .fo .chips{justify-content:center}
+ /* Música */
+ .mu{grid-template-columns:1fr;height:auto;border-radius:18px;overflow:hidden}
+ .mart{height:168px;background:linear-gradient(180deg,var(--st,#55B8EC) 55%,#000)}
+ .vinyl{zoom:.74}
+ .mr{padding:10px 6px 6px}
+ .mr .seg{position:absolute;top:-158px;right:10px;background:rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+ .mu.rad .mr .seg{position:static;align-self:flex-start}
+ .mt small{margin-top:4px}
+ .mt b{font-size:26px}
+ .mctl{margin-top:14px;gap:28px}
+ .stl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stb{height:42px}
+ /* Notícias */
+ .nw{grid-template-columns:1fr;height:auto}
+ .nwl{min-height:186px}
+ .nwr{gap:8px}
+ .nwr .seg{align-self:flex-start;order:-1}
+ .nli{max-height:236px}
+ .nli div{padding:11px 2px;font-size:14.5px}
+
+ /* Apps */
+ .ap{gap:20px;padding:4px 0 8px}
+ .ap3 button{height:68px;flex-direction:column;gap:6px;font-size:13px;border-radius:16px}
+ .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 8px;justify-items:center}
+ .apg button{width:auto}
+ /* Controles */
+ .ct{grid-template-columns:1fr 1fr;grid-template-rows:164px auto auto;height:auto}
+ .vs{border-radius:26px}
+ .vs .v{font-size:14px;top:14px}
+ .tl3{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:62px}
+ .tg2{padding:0 11px;gap:9px}
+ .tg2>span{min-width:0}
+ .tg2 small{overflow:hidden;text-overflow:ellipsis}
+ .en{height:44px}
+ .en button{height:36px;font-size:13px;padding:0 6px}
+ .en .si{height:36px}
+ /* Tarefas, notas e hábitos */
+ .ls{height:auto}
+ .lv{height:auto}
+ .two{grid-template-columns:1fr;height:auto;gap:14px}
+ .goal svg{width:76px;height:76px}
+ .hcs{grid-template-columns:1fr;gap:8px}
+ .hc{height:64px}
+ .hc .mn{position:static;margin-left:auto;width:36px;height:36px;font-size:20px}
+ .lhint{position:static;display:block;margin-top:12px}
+ .trow{min-height:46px;font-size:15px}
+ .trow i{width:20px;height:20px}
+ .nts{grid-template-columns:1fr 1fr}
+ /* resto da página */
+ .gal{gap:14px;margin-top:32px}
+ .gc{width:min(80vw,340px);height:460px;padding:26px 24px}
+ .reply{position:sticky;top:60px;z-index:2;min-height:0;padding:18px 18px 20px;gap:12px;border-radius:26px;grid-template-columns:96px 1fr;justify-items:start;align-items:center;box-shadow:0 10px 30px -18px rgba(0,0,0,.4)}
+ .reply img{width:96px;grid-row:1/3}
+ .bubble{font-size:16px;padding:12px 14px;text-align:left;max-width:none;border-radius:18px}
+ .bubble::before{top:50%;left:-8px;margin:-8px 0 0;border:8px solid transparent;border-left:0;border-right-color:#000}
+ .heard{grid-column:1/-1;text-align:left;font-size:13px}
+ .voice{margin-top:32px;gap:16px}
+ .says button{font-size:16px;min-height:52px}
+ .desk{padding:12px;border-radius:26px;gap:8px}
+ .dcol{width:100%;max-width:300px}
+ .wc.wide{width:100%}
+ .pair .wc{width:calc((100vw - 2 * max(5vw,20px) - 24px - 8px) / 2);max-width:146px;height:auto;aspect-ratio:1}
+ .dogs{grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+ .dog{padding:16px 10px;border-radius:22px}
+ .dog b{font-size:16px}
+ .dog span{font-size:13px}
+ .all{margin-top:32px}
+ .prom{margin-top:36px}
+ .steps{margin-top:36px}
+ .tick img{width:96px;right:-6px;top:-4px}
+ summary{font-size:18px;padding:20px 36px 20px 0}
+ .end img{width:120px}
+}
+@media(max-width:360px){.tb{min-width:34px;padding:0 6px}.home{grid-template-rows:150px 120px}.ap3 button{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}.js .statement .w{opacity:1}.hcopy{transform:none!important;opacity:1!important}.screen{transform:none!important}}
-@media(prefers-reduced-transparency:reduce){.nav{background:var(--bg);backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.nav::before{background:var(--bg);backdrop-filter:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -505,12 +680,14 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
 <header class="nav">
  <div class="wrap">
   <a class="logo" href="#topo"><img src="img/feliz.png" alt="">Dudu</a>
-  <nav class="links" aria-label="Seções">
+  <nav class="links" id="links" aria-label="Seções">
    <a href="#conheca">Conheça</a><a href="#ilha">A ilha</a><a href="#voz">Voz</a><a href="#widgets">Widgets</a><a href="#vida">Ele tem vida</a><a href="#privacidade">Privacidade</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
   </nav>
   <a class="btn pri" href="#preco">Comprar</a>
+  <button class="mbtn" id="mbtn" aria-label="Abrir o menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
  </div>
 </header>
+<div class="buybar" id="buybar" aria-hidden="true"><img src="img/feliz.png" alt=""><div><b>Dudu</b><small>R$ 79,90 · pagamento único</small></div><a class="btn" href="#preco" tabindex="-1">Comprar</a></div>
 
 <main id="topo">
 <section class="band hero center">
@@ -527,7 +704,7 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
    <div class="stage" id="stage"><div class="isl-slot" data-isl="hero"></div></div>
    <div class="hw hw-l" data-w="relogio"></div>
    <div class="hw hw-r" data-w="calendario"></div>
-   <p class="hint">Passe o mouse e clique. Os dados são de exemplo.</p>
+   <p class="hint"><span class="h-m">Passe o mouse e clique.</span><span class="h-t">Toque nos cartões e deslize o menu da ilha.</span> Os dados são de exemplo.</p>
   </div>
  </div>
 </section>
@@ -953,7 +1130,12 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
     if (on && p.hidden) { p.hidden = false; if (!RM && !quiet) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } }
     else if (!on) p.hidden = true;
    });
-   const b = tabs.find(x => x.dataset.tab === id); if (b) moveInd(b);
+   const b = tabs.find(x => x.dataset.tab === id);
+   if (b) {
+    moveInd(b);
+    const bar = b.parentElement;
+    if (bar.scrollWidth > bar.clientWidth + 2) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: RM || quiet ? 'auto' : 'smooth' });
+   }
    qa('.seg').forEach(placeSeg);
    if (api.onTab) api.onTab(id);
   }
@@ -1163,6 +1345,8 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
 
   // primeira arrumação (depois de medir)
   requestAnimationFrame(() => { show('inicio', true); });
+  // girar o celular ou mudar a janela: a cápsula e as chaves voltam ao lugar
+  new ResizeObserver(() => { const b = tabs.find(x => x.getAttribute('aria-selected') === 'true'); if (b) moveInd(b); qa('.seg').forEach(placeSeg); }).observe(isl);
   islands.push(api);
   return api;
  }
@@ -1269,6 +1453,20 @@ footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
  addEventListener('resize', onScroll);
  onScroll();
+
+ // ---------- celular: menu e barra de compra ----------
+ const nav = document.querySelector('.nav'), mbtn = document.getElementById('mbtn');
+ const setMenu = (open) => { nav.classList.toggle('open', open); mbtn.setAttribute('aria-expanded', String(open)); mbtn.setAttribute('aria-label', open ? 'Fechar o menu' : 'Abrir o menu'); document.body.style.overflow = open ? 'hidden' : ''; };
+ mbtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+ document.getElementById('links').addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+ addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); mbtn.focus(); } });
+ matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+ const buybar = document.getElementById('buybar'), heroEl = document.querySelector('.hero'), seen = new Set();
+ const barIo = new IntersectionObserver((es) => {
+  es.forEach(en => { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+  buybar.classList.toggle('on', seen.size === 0);
+ }, { threshold: 0 });
+ [heroEl, document.getElementById('preco'), document.querySelector('.end'), document.querySelector('footer')].forEach(el => barIo.observe(el));
 }
 </script>
 </body>
