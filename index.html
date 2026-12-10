@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="img/feliz.png">
 <title>Dudu para Windows</title>
-<meta name="claude:search" content="Site de apresentação do Dudu, um assistente de desktop para Windows com um cachorro tricolor que mora numa ilha preta no topo da tela. A ilha funciona na página, com abas de início, conversa, agenda, foco, música, notícias, apps, controles e hábitos, além de uma galeria que rola para o lado, os widgets coloridos, as roupas do mascote, privacidade, instalação, preço e dúvidas. Segue o estilo das páginas de produto da Apple, com títulos grandes e transições ao rolar.">
+<meta name="claude:search" content="Site de apresentação do Dudu, um assistente de desktop para Windows com um cachorro tricolor que mora numa ilha preta no topo da tela. A ilha funciona na página, com abas de início, conversa, agenda, foco, música, notícias, apps, controles e hábitos, além de uma galeria que rola para o lado, os widgets coloridos, a doca no pé da tela com visuais e relógios para escolher, a tela de apps em pastas, as roupas do mascote e o Dudu robô, privacidade, instalação, preço e dúvidas. Títulos grandes e transições ao rolar.">
 <meta name="description" content="Dudu: o cachorro que mora no topo da sua tela. Diga Ei, Dudu e ele anota, lembra, toca música e cuida do seu dia no Windows.">
 <link rel="icon" href="img/feliz.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -629,6 +629,41 @@ button,a,.tile,.vs{touch-action:manipulation}
  .end img{width:120px}
 }
 @media(max-width:360px){.tb{min-width:34px;padding:0 6px}.home{grid-template-rows:150px 120px}.ap3 button{font-size:12.5px}}
+.dock{background:#000;color:#F5F5F7}
+.dock .lead{color:#A1A1A6}
+.dshot{margin-top:44px;border-radius:28px;overflow:hidden;background:#111;box-shadow:0 40px 80px -40px rgba(91,50,196,.55)}
+.dshot img{display:block;width:100%;height:auto}
+.dswipe{display:none;color:#A1A1A6;font-size:13px;margin-top:10px}
+@media(max-width:760px){.dshot{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.dshot::-webkit-scrollbar{display:none}.dshot img{width:980px;max-width:none}.dswipe{display:block}}
+.dpick{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.dpick small{color:#A1A1A6;font-size:15px;min-width:5.5em}
+.dpick button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2A2A2D;background:#161617;color:#F5F5F7;font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.dpick button:hover{border-color:#5A5A5F}
+.dpick button[aria-pressed=true]{background:#F5F5F7;color:#000;border-color:#F5F5F7}
+.dpick button:focus-visible{outline:2px solid #F5A25D;outline-offset:2px}
+.dpick i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.dfeat{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px;margin-top:56px}
+.dfeat h3{font-size:21px}.dfeat p{color:#A1A1A6;font-size:17px;margin-top:6px}
+.lnch{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.lnch h3{font-size:clamp(26px,3vw,34px)}.lnch>div>p{color:#A1A1A6;font-size:17px;margin-top:12px}
+.lmock{position:relative;border-radius:28px;overflow:hidden;padding:60px 20px 22px;background:linear-gradient(135deg,#1E3A8A,#4C1D95 55%,#9A3412)}
+.lmock::before{content:"";position:absolute;inset:0;background:rgba(5,6,26,.42)}
+.lmock>*{position:relative}
+.lsearch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:min(60%,280px);height:30px;border-radius:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#DCE0EC;font-size:13px;display:flex;align-items:center;padding:0 12px}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px}
+.lf{text-align:center;font-size:12.5px;color:#fff;font-weight:600}
+.lf div{aspect-ratio:1.2;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.2);padding:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;margin-bottom:6px}
+.lf i{aspect-ratio:1;border-radius:6px;display:block;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.lf span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:820px){.lnch{grid-template-columns:1fr}}
+@media(max-width:420px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.lf:nth-child(n+7){display:none}}
+.robo{margin-top:56px;background:linear-gradient(160deg,#141826,#2A2D3A);color:#F5F5F7;border-radius:32px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,40px);align-items:center}
+.robo>img{width:clamp(150px,22vw,240px);height:auto}
+.robo h3{font-size:clamp(24px,2.6vw,30px)}.robo p{color:#C9CED8;font-size:17px;margin-top:8px}
+.rfaces{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.rfaces figure{margin:0;text-align:center;font-size:13px;color:#C9CED8}
+.rfaces img{width:96px;height:auto;display:block;background:rgba(255,255,255,.06);border-radius:18px;padding:6px;margin-bottom:6px}
+@media(max-width:640px){.robo{grid-template-columns:1fr;justify-items:center;text-align:center}.rfaces{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}.js .statement .w{opacity:1}.hcopy{transform:none!important;opacity:1!important}.screen{transform:none!important}}
 @media(prefers-reduced-transparency:reduce){.nav::before{background:var(--bg);backdrop-filter:none}}
 </style>
@@ -681,7 +716,7 @@ button,a,.tile,.vs{touch-action:manipulation}
  <div class="wrap">
   <a class="logo" href="#topo"><img src="img/feliz.png" alt="">Dudu</a>
   <nav class="links" id="links" aria-label="Seções">
-   <a href="#conheca">Conheça</a><a href="#ilha">A ilha</a><a href="#voz">Voz</a><a href="#widgets">Widgets</a><a href="#vida">Ele tem vida</a><a href="#privacidade">Privacidade</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
+   <a href="#conheca">Conheça</a><a href="#ilha">A ilha</a><a href="#voz">Voz</a><a href="#widgets">Widgets</a><a href="#doca">Doca</a><a href="#vida">Ele tem vida</a><a href="#privacidade">Privacidade</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
   </nav>
   <a class="btn pri" href="#preco">Comprar</a>
   <button class="mbtn" id="mbtn" aria-label="Abrir o menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
@@ -775,6 +810,35 @@ button,a,.tile,.vs{touch-action:manipulation}
  </div>
 </section>
 
+<section class="band dock" id="doca">
+ <div class="wrap">
+  <h2 class="rv">Uma doca no pé da tela.</h2>
+  <p class="lead rv" style="--d:.08s">Hora, data, clima, música e tarefas numa barra só, com os seus programas ao lado. Ela aparece quando você encosta o mouse embaixo e some quando um app está em tela cheia.</p>
+  <div class="dshot rv" style="--d:.12s"><img id="dimg" src="img/doca-visual-meianoite.jpg" width="1500" height="230" alt="Doca do Dudu no visual Meia-noite, com dados de exemplo"></div>
+  <p class="dswipe">Deslize para ver a doca inteira.</p>
+  <div class="dpick" role="group" aria-label="Visual da doca" id="dvis"><small>Visual</small><button type="button" data-img="visual-meianoite" data-name="no visual Meia-noite" aria-pressed="true"><i style="background:#1D1B4E"></i>Meia-noite</button><button type="button" data-img="visual-aurora" data-name="no visual Aurora" aria-pressed="false"><i style="background:#0A2F2C"></i>Aurora</button><button type="button" data-img="visual-grafite" data-name="no visual Grafite" aria-pressed="false"><i style="background:#2A2D31"></i>Grafite</button><button type="button" data-img="visual-nuvem" data-name="no visual Nuvem" aria-pressed="false"><i style="background:#E6DDFE"></i>Nuvem</button><button type="button" data-img="visual-brisa" data-name="no visual Brisa" aria-pressed="false"><i style="background:#D9F3FA"></i>Brisa</button><button type="button" data-img="visual-petala" data-name="no visual Pétala" aria-pressed="false"><i style="background:#FFD7DE"></i>Pétala</button></div>
+  <div class="dpick" role="group" aria-label="Relógio da doca" id="dclk"><small>Relógio</small><button type="button" data-img="relogio-led" data-name="com o relógio LED" aria-pressed="true">LED</button><button type="button" data-img="relogio-ponteiros" data-name="com o relógio Ponteiros" aria-pressed="false">Ponteiros</button><button type="button" data-img="relogio-colorido" data-name="com o relógio Colorido" aria-pressed="false">Colorido</button><button type="button" data-img="relogio-numeros" data-name="com o relógio Números" aria-pressed="false">Números</button><button type="button" data-img="relogio-flip" data-name="com o relógio Placas" aria-pressed="false">Placas</button><button type="button" data-img="relogio-digital" data-name="com o relógio Digital" aria-pressed="false">Digital</button></div>
+  <div class="dfeat">
+   <div class="rv"><h3>Seus programas, um clique</h3><p>Fixe os favoritos. Os abertos ganham uma bolinha. Clique para abrir, trazer para a frente ou minimizar.</p></div>
+   <div class="rv" style="--d:.06s"><h3>Em qualquer borda</h3><p>Embaixo, em cima, à esquerda ou à direita, na altura que você quiser.</p></div>
+   <div class="rv" style="--d:.12s"><h3>Você escolhe os módulos</h3><p>Dudu, hora, calendário, clima, música, tarefas, agenda, sistema, foco e hábitos. Da reunião, só a hora, nunca o nome.</p></div>
+   <div class="rv" style="--d:.18s"><h3>Sem a barra do Windows, se quiser</h3><p>Uma opção esconde a barra. A tecla Windows continua abrindo o Iniciar, e a barra sempre volta ao fechar o Dudu.</p></div>
+  </div>
+  <div class="lnch">
+   <div class="rv">
+    <h3>Todos os seus apps, em pastas.</h3>
+    <p>Clique no Dudu da doca e os programas do PC aparecem na tela inteira, separados sozinhos em pastas. Digite o nome e aperte Enter.</p>
+    <ul class="wl">
+     <li><b>Seu papel de parede ao fundo</b>, desfocado como vidro. Ou azul e roxo, ou o preto do Dudu Noite.</li>
+     <li><b>Jeito mesa</b>, com a data grande, o clima e a música, claro ou escuro no botão de sol e lua.</li>
+     <li><b>Recentes primeiro.</b> O botão direito fixa o app na doca.</li>
+    </ul>
+   </div>
+   <div class="lmock rv" style="--d:.1s" role="img" aria-label="Tela de apps do Dudu com pastas, exemplo"><div class="lsearch">Buscar apps</div><div class="lgrid"><div class="lf"><div><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i><i style="background:linear-gradient(145deg,#8B5CF6,#14B8A6)"></i><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i></div><span>Recentes</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#22C55E,#8B5CF6)"></i><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Produtividade</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i><i style="background:linear-gradient(145deg,#8B5CF6,#14B8A6)"></i><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i></div><span>Internet</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Conversas</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#8B5CF6,#14B8A6)"></i><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i><i style="background:linear-gradient(145deg,#F97316,#F59E0B)"></i><i style="background:linear-gradient(145deg,#22C55E,#8B5CF6)"></i><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i></div><span>Música e vídeo</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Imagem e design</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i><i style="background:linear-gradient(145deg,#F97316,#F59E0B)"></i><i style="background:linear-gradient(145deg,#22C55E,#8B5CF6)"></i><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i></div><span>Desenvolvimento</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Jogos</span></div></div></div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="vida">
  <div class="wrap">
   <h2 class="rv">Ele tem vida.</h2>
@@ -791,6 +855,14 @@ button,a,.tile,.vs{touch-action:manipulation}
    <div class="rv"><h3>Do seu jeito</h3><p>7 pelagens, coleira em 6 cores com plaquinha, óculos, gravata, bandana, laço ou flor. Luz e sombra de verdade.</p></div>
    <div class="rv" style="--d:.06s"><h3>Gosta de carinho</h3><p>Um clique e ele pula. Dois, fica curioso. Quatro, fica tonto. Segure e ele ganha carinho.</p></div>
    <div class="rv" style="--d:.12s"><h3>Solto pela tela</h3><p>Ele pode sair da ilha e correr pela área de trabalho atrás do mouse.</p></div>
+  </div>
+  <div class="robo rv">
+   <img src="img/robo-feliz.png" width="440" height="368" alt="Dudu robô feliz">
+   <div>
+    <h3>Ou um Dudu robô.</h3>
+    <p>As mesmas orelhas, com uma tela no rosto e olhos de LED que mudam de cara: 13 caras, de rindo a chorando. Quatro acabamentos e várias cores de olho, escolhidos no estúdio Personalizar o Dudu.</p>
+    <div class="rfaces"><figure><img src="img/robo-carinho.png" width="440" height="368" alt="">Carinho</figure><figure><img src="img/robo-conseguiu.png" width="440" height="368" alt="">Conseguiu!</figure></div>
+   </div>
   </div>
  </div>
 </section>
@@ -814,7 +886,7 @@ button,a,.tile,.vs{touch-action:manipulation}
    <div><b>Pix</b><span>Guarda e copia a sua chave quando você pede.</span></div>
    <div><b>Dólar, contas e tradução</b><span>“Quanto tá o dólar?” “Quanto é 15% de 230?”</span></div>
    <div><b>Memória</b><span>“Lembra que eu não como carne.” Fica só no PC.</span></div>
-   <div><b>Temas</b><span>Noite, Limão e Âmbar, e quatro estilos de ilha.</span></div>
+   <div><b>Temas</b><span>Cristal, Noite, Oceano, Ameixa e Âmbar, e quatro estilos de ilha.</span></div>
    <div><b>Backup</b><span>Exporte e leve tudo para outro computador.</span></div>
    <div><b>Atalhos</b><span>Ctrl+Alt+V para falar, Ctrl+Alt+T para abrir a ilha.</span></div>
   </div>
@@ -879,6 +951,7 @@ button,a,.tile,.vs{touch-action:manipulation}
    <details><summary>Ele escuta tudo o que eu falo?</summary><p>Ele só presta atenção depois do “Ei, Dudu”, e essa parte é reconhecida no próprio PC. Durante reuniões, o que você fala não vai para o registro.</p></details>
    <details><summary>Usa o meu WhatsApp?</summary><p>Só pelo caminho oficial: mostra as notificações do WhatsApp Desktop e abre conversas com o texto pronto. Sem QR Code e sem risco para o seu número.</p></details>
    <details><summary>Em quantos computadores posso usar?</summary><p>Em dois computadores seus, com a mesma compra.</p></details>
+   <details><summary>A doca substitui a barra do Windows?</summary><p>Ela fica acima da barra do Windows. Se você quiser, uma opção esconde a barra; a tecla Windows continua abrindo o Iniciar, e a barra volta quando você desliga a opção ou fecha o Dudu.</p></details>
    <details><summary>Dá para levar meus dados para outro PC?</summary><p>Sim. Em Ajustes você exporta tarefas, notas, hábitos e preferências e importa no outro computador. As chaves das IAs ficam de fora, por segurança.</p></details>
    <details><summary>Aparece um aviso azul do Windows ao instalar?</summary><p>Se aparecer “O Windows protegeu o computador”, clique em Mais informações e em Executar assim mesmo.</p></details>
   </div>
@@ -896,10 +969,9 @@ button,a,.tile,.vs{touch-action:manipulation}
 
 <footer class="band" style="padding-block:40px">
  <div class="wrap">
-  <div><b>Dudu</b><p>Assistente de desktop para Windows, feito no Brasil.</p><p>contato@dudu.app</p></div>
-  <div><b>Feito com</b><p>Vosk (Apache 2.0) para a voz offline, Open-Meteo para o clima e o mapa de municípios do IBGE.</p></div>
+  <div><b>Dudu</b><p>Assistente de desktop para Windows, feito no Brasil.</p><p><a href="mailto:bhenrique@hotmail.com.br" style="color:inherit">bhenrique@hotmail.com.br</a></p></div>
   <div><b>Marcas</b><p>Spotify, Outlook, WhatsApp, Teams, Zoom e as IAs citadas são marcas dos seus donos. O Dudu não tem ligação com elas.</p></div>
-  <p class="sample">Contato e link de compra desta página são de exemplo. As telas da ilha e dos widgets usam dados de exemplo.</p>
+  <p class="sample">O link de compra desta página é de exemplo. As telas da ilha, dos widgets e da doca usam dados de exemplo.</p>
  </div>
 </footer>
 
@@ -1468,6 +1540,19 @@ button,a,.tile,.vs{touch-action:manipulation}
  }, { threshold: 0 });
  [heroEl, document.getElementById('preco'), document.querySelector('.end'), document.querySelector('footer')].forEach(el => barIo.observe(el));
 }
+</script>
+<script>
+(() => {
+ const img = document.getElementById('dimg'), groups = [document.getElementById('dvis'), document.getElementById('dclk')];
+ groups.forEach((g, gi) => g.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  groups.forEach((o, oi) => o.querySelectorAll('button').forEach((x, xi) => x.setAttribute('aria-pressed', String(oi === gi ? x === b : (gi === 0 && xi === 0)))));
+  img.src = 'img/doca-' + b.dataset.img + '.jpg';
+  img.alt = 'Doca do Dudu ' + b.dataset.name + ', com dados de exemplo';
+ }));
+ const pre = () => { groups.forEach(g => g.querySelectorAll('button').forEach(b => { new Image().src = 'img/doca-' + b.dataset.img + '.jpg'; })); };
+ if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) { pre(); io.disconnect(); } }, { rootMargin: '400px' }); io.observe(img); }
+})();
 </script>
 </body>
 </html>
