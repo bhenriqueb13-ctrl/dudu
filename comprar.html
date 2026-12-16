@@ -187,18 +187,32 @@ $('go').addEventListener('click', async () => {
   const d = dados(), b = $('go');
   b.disabled = true; b.textContent = 'Abrindo o pagamento…';
   $('r-email3').textContent = d.email;
+  // a planilha cria o pagamento só deste pedido (libera sozinho quando aprovado); sem resposta, o link fixo
+  let url = PAGAMENTO;
   if (PEDIDOS) {
     try {
-      await Promise.race([
-        fetch(PEDIDOS, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ nome: d.nome, email: d.email, whatsapp: d.whatsapp }) }),
-        new Promise(r => setTimeout(r, 4000))
+      const r = await Promise.race([
+        fetch(PEDIDOS, { method: 'POST', body: new URLSearchParams({ nome: d.nome, email: d.email, whatsapp: d.whatsapp }) }).then(x => x.json()),
+        new Promise(r => setTimeout(() => r(null), 10000))
       ]);
+      if (r && r.url && /^https:\/\/(www\.)?(mercadopago\.com\.br|mpago\.la)\//.test(r.url)) url = r.url;
     } catch (_) {}
   }
+  $('pay').href = url;
   passo(3);
   b.disabled = false; b.textContent = 'Ir para o pagamento →';
-  window.open(PAGAMENTO, '_blank', 'noopener');
-});
-</script>
+  location.href = url;});
+const volta = new URLSearchParams(location.search).get('pago');
+if (volta !== null) {
+  passo(3);
+  $('r-email3').textContent = salvo.email || 'o e-mail da compra';
+  const [h, s, p] = volta === '1'
+    ? ['Pagamento aprovado!', 'Obrigado por comprar o Dudu.', 'Sua licença é liberada em instantes. Ao abrir o Dudu, digite o e-mail da compra para ativar.']
+    : volta === '2'
+    ? ['Pagamento em análise', 'Assim que o Mercado Pago confirmar, a licença é liberada sozinha.', 'Pix e boleto podem levar alguns minutos. Depois, é só digitar o e-mail da compra ao abrir o Dudu.']
+    : ['O pagamento não foi concluído', 'Nada foi cobrado.', 'Você pode tentar de novo agora.'];
+  $('hd').textContent = h; $('sb').textContent = s; $('p3').querySelector('p').textContent = p;
+  if (volta === '0') { $('pay').textContent = 'Tentar de novo'; $('pay').href = 'comprar.html'; } else $('pay').hidden = true;
+}</script>
 </body>
 </html>
