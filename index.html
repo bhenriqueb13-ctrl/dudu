@@ -801,7 +801,7 @@ button,a,.tile,.vs{touch-action:manipulation}
  <div class="wrap">
   <a class="logo" href="#topo"><img src="img/feliz.png" alt="">Dudu</a>
   <nav class="links" id="links" aria-label="Seções">
-   <a href="#conheca">Conheça</a><a href="#ilha">A ilha</a><a href="#voz">Voz</a><a href="#widgets">Widgets</a><a href="#barra">Barra</a><a href="#temas">Temas</a><a href="#musica">Música</a><a href="#vida">Personalize</a><a href="#privacidade">Privacidade</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
+   <a href="#ilha">A ilha</a><a href="#voz">Voz</a><a href="#widgets">Widgets</a><a href="#barra">Barra</a><a href="#temas">Temas</a><a href="#musica">Música</a><a href="#vida">Personalize</a><a href="#privacidade">Privacidade</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
   </nav>
   <a class="btn pri" href="#preco">Comprar</a>
   <button class="mbtn" id="mbtn" aria-label="Abrir o menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
@@ -832,21 +832,6 @@ button,a,.tile,.vs{touch-action:manipulation}
 
 <section class="band center">
  <p class="statement" id="statement">O Dudu fica no topo da tela, quietinho, até você precisar. Aí ele ouve, entende o português do dia a dia e resolve sem tirar você do que está fazendo.</p>
-</section>
-
-<section class="band" id="conheca" style="padding-inline:0;padding-top:0">
- <div class="wrap" style="padding:0 max(5vw,20px)"><h2 class="rv">Conheça o Dudu.</h2></div>
- <div class="gal" id="gal">
-  <article class="gc rv" style="background:linear-gradient(160deg,#16213E,#0F3460)"><small>Voz</small><h3>“Ei, Dudu.” Ouvido no próprio PC, sem internet.</h3><img src="img/ouvindo.png" alt="Dudu ouvindo"></article>
-  <article class="gc rv" style="--d:.06s;background:linear-gradient(160deg,#2A1B4D,#5B32C4)"><small>Inteligência</small><h3>Pergunte qualquer coisa. Ele sabe o seu momento.</h3><img src="img/pensando.png" alt="Dudu pensando"></article>
-  <article class="gc rv" style="--d:.12s;background:linear-gradient(160deg,#0E4D6B,#55B8EC)"><small>Música</small><h3>Spotify e rádios ao vivo, direto na ilha.</h3><img src="img/fones.png" alt="Dudu de fones"></article>
-  <article class="gc rv" style="background:linear-gradient(160deg,#0F3B3F,#0F7C86)"><small>Reuniões</small><h3>Um bip antes. Um botão para entrar. Nenhum susto.</h3><div class="mini mcard"><span class="dim" style="color:#CFF5F8">Em 5 minutos · Teams</span><b>Reunião das 14:00</b><span style="color:#CFF5F8">O nome fica escondido.</span><div class="row"><span>Entrar</span><span>Depois</span></div></div></article>
-  <article class="gc rv" style="background:linear-gradient(160deg,#3B1D0E,#A84E14)"><small>Organização</small><h3>Tarefas com prioridade, hábitos e Desfazer em tudo.</h3><div class="mini mcard"><span style="color:#FBD0B0">Tarefas · 60% feitas</span><b>Enviar o relatório</b><span style="color:#FBD0B0">Prioridade alta</span><div class="row"><span>Concluir</span><span>Desfazer</span></div></div></article>
-  <article class="gc rv" style="background:linear-gradient(160deg,#052E16,#15803D)"><small>Vida</small><h3>Meta batida, chapéu de festa na cabeça.</h3><img src="img/festa.png" alt="Dudu de chapéu de festa"></article>
-  <article class="gc rv" style="background:linear-gradient(160deg,#1C2541,#5BC0EB)"><small>Clima</small><h3>Esfriou? Ele põe o cachecol sozinho.</h3><img src="img/frio.png" alt="Dudu de cachecol"></article>
-  <article class="gc rv" style="background:linear-gradient(160deg,#0B0B1A,#2B2A6B)"><small>Noite</small><h3>Depois das 22 h, gorro e soninho.</h3><img src="img/dormindo.png" alt="Dudu dormindo de gorro"></article>
- </div>
- <div class="gnav"><button id="gprev" aria-label="Anterior"><svg><use href="#i-l"/></svg></button><button id="gnext" aria-label="Próximo"><svg><use href="#i-r"/></svg></button></div>
 </section>
 
 <section class="band tour center" id="ilha">
@@ -1655,17 +1640,6 @@ button,a,.tile,.vs{touch-action:manipulation}
   dog.src = 'img/pensando.png'; dog.alt = alts.pensando; txt.textContent = '…';
   vt = setTimeout(() => { dog.src = 'img/' + l[2] + '.png'; dog.alt = alts[l[2]]; txt.textContent = l[1]; dog.classList.remove('hop'); void dog.offsetWidth; dog.classList.add('hop'); }, 520);
  });
-
- // ---------- galeria ----------
- const gal = document.getElementById('gal'), gp = document.getElementById('gprev'), gn = document.getElementById('gnext');
- const step = () => { const c = gal.querySelector('.gc'); return c ? c.offsetWidth + 20 : 300; };
- const gState = () => { gp.disabled = gal.scrollLeft < 8; gn.disabled = gal.scrollLeft + gal.clientWidth > gal.scrollWidth - 8; };
- gp.addEventListener('click', () => gal.scrollBy({ left: -step(), behavior: RM ? 'auto' : 'smooth' }));
- gn.addEventListener('click', () => gal.scrollBy({ left: step(), behavior: RM ? 'auto' : 'smooth' }));
- gal.addEventListener('scroll', gState, { passive: true });
- gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') gn.click(); if (e.key === 'ArrowLeft') gp.click(); });
- gal.tabIndex = 0; gal.setAttribute('aria-label', 'Galeria: conheça o Dudu');
- gState();
 
  // ---------- frase que acende ao rolar ----------
  const stmt = document.getElementById('statement');
