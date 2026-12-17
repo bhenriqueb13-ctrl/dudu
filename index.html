@@ -252,6 +252,40 @@ button{font:inherit}
 .nli{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#2A2B30 transparent}
 .nli div{padding:8px 2px;border-bottom:1px solid #1F2024;font-size:13.5px;font-weight:600;line-height:1.3}
 .nli small{display:block;font-weight:400;color:#8E929C;font-size:12px;margin-top:2px}
+/* Tempo */
+.wx{display:grid;grid-template-columns:.95fr 1.45fr 1.12fr;gap:10px;height:100%}
+.wx>div{border-radius:18px;padding:10px 13px;background:linear-gradient(180deg,#16181D,#101216);box-shadow:inset 0 0 0 1px #23262D;display:flex;flex-direction:column;min-height:0;position:relative;overflow:hidden}
+.wx>div::after{content:"";position:absolute;inset:auto -20% -60% -20%;height:90%;background:radial-gradient(50% 50% at 50% 100%,rgba(77,140,255,.22),transparent 70%);pointer-events:none}
+.wx h4{margin:0;font:600 13px "Segoe UI",Inter,sans-serif;color:#E4E5E9}
+.wx svg.wi{width:22px;height:22px;flex:none}
+.wxa .city{display:flex;align-items:center;gap:5px;font:600 13px "Segoe UI",Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxa .city svg{width:14px;height:14px;flex:none}
+.wxa .now{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+.wxa .now b{font:300 44px/1 "Segoe UI Variable Display","Segoe UI",Inter,sans-serif;letter-spacing:-.03em}
+.wxa .now svg.wi{width:34px;height:34px}
+.wxa p{margin:0;font-size:12.5px;line-height:1.35;color:#C9CBD1}
+.wxa p.d{color:#fff;font-weight:600;font-size:13.5px;margin-top:4px}
+.wxa .sun{display:flex;gap:12px;margin-top:auto;padding-top:6px;border-top:1px solid #262930;font-size:12.5px;color:#C9CBD1}
+.wxa .sun span{display:flex;align-items:center;gap:4px}
+.wxa .sun svg{width:14px;height:14px}
+.wxh .hr{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;margin-top:6px;font-size:12.5px}
+.wxh .hr span{color:#C9CBD1}
+.wxh .hr svg.wi{display:block;margin:3px auto 2px;width:20px;height:20px}
+.wxh .hr b{font-weight:600;font-size:13.5px}
+.wxh .ch{flex:1;min-height:34px;margin:4px 0}
+.wxh .ch svg{width:100%;height:100%;display:block}
+.wxh .ft{display:flex;justify-content:space-between;font-size:12px;color:#C9CBD1;position:relative;z-index:1}
+.wxh .ft b{display:block;color:#fff;font-size:13px}
+.wxd ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px;flex:1;align-content:space-between}
+.wxd li{display:grid;grid-template-columns:38px 22px 28px 1fr 28px;align-items:center;gap:6px;font-size:13px}
+.wxd li:first-child span:first-child{font-weight:700}
+.wxd li svg.wi{width:18px;height:18px}
+.wxd li em{font-style:normal;color:#C9CBD1;text-align:right}
+.wxd li b{font-weight:600;text-align:right}
+.wxd .rg{position:relative;height:5px;border-radius:3px;background:#24272E}
+.wxd .rg i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#7CC4FF,#F2F6FF)}
+.wxd .rg u{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #101216}
+@media(max-width:640px){.wx{grid-template-columns:1fr 1.4fr}.wxd{display:none!important}}
 /* Apps */
 .ap{display:grid;gap:16px;align-content:start;padding-top:4px}
 .ap3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
@@ -379,6 +413,27 @@ button{font:inherit}
 .desk{display:flex;gap:8px;padding:28px;border-radius:32px;background:linear-gradient(160deg,#2B2A6B 0%,#6A4E98 45%,#E2844F 100%);align-items:flex-start;box-shadow:0 40px 80px -40px rgba(226,132,79,.45)}
 .dcol{display:grid;gap:8px;width:300px}
 .pair{display:flex;gap:8px}
+.wgrid.v3{grid-template-columns:1fr;gap:48px}
+.wgrid.v3 .wtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.wgrid.v3 .wtop .wl{margin-top:0}
+.wgrid.v3 .desk{justify-self:center;flex-wrap:wrap;justify-content:center}
+@media(max-width:1000px){.wgrid.v3 .wtop{grid-template-columns:1fr}}
+.wc .ring{position:relative;width:76px;height:76px;margin:6px auto 0}
+.wc .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wc .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:700}
+.wc .btn2{display:block;margin-top:6px;text-align:center;padding:5px 0;border-radius:10px;background:rgba(255,255,255,.18);font-weight:600;font-size:12px}
+.wc.calw{display:grid;grid-template-columns:118px 1fr;gap:12px}
+.wc .ev{display:flex;gap:7px;margin-top:6px;font-size:12px;line-height:1.25}
+.wc .ev i{width:3px;border-radius:2px;flex:none}
+.wc .mg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px 0;text-align:center;font-size:12px;font-weight:600;margin-top:2px}
+.wc .mg span{line-height:14.5px}
+.wc .mg .h{color:#57534E}
+.wc .mg .t{background:#DC2626;color:#fff;border-radius:50%}
+.wc .mg .p{color:#A8A29E}
+.wc .ag{display:grid;grid-template-columns:120px 1fr;gap:12px;height:100%}
+.wc .ag ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;align-content:start;font-size:12px}
+.wc .ag li{display:flex;justify-content:space-between;gap:6px;padding:3px 7px;border-radius:8px}
+.wc .ag li.on{background:#C9E9D8;font-weight:700}
 @media(max-width:1000px){.wgrid{grid-template-columns:1fr}.desk{justify-self:start}}
 @media(max-width:700px){.desk{flex-direction:column;padding:16px;justify-self:stretch;align-items:center}}
 .wc{position:relative;width:146px;height:146px;border-radius:20px;padding:11px 13px;overflow:hidden;font-family:"Segoe UI Variable","Segoe UI",Inter,sans-serif;font-size:12.5px;line-height:1.3;letter-spacing:0;box-shadow:0 14px 30px -16px rgba(0,0,0,.55)}
@@ -789,6 +844,7 @@ button,a,.tile,.vs{touch-action:manipulation}
   <symbol id="i-bt" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 6.5l9 7-4.5 3.5v-14l4.5 3.5-9 7"/></symbol>
   <symbol id="i-timer" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="11" r="6.5"/><path d="M10 11V7.5M8 2.5h4"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M11 2.5L4.5 11.5H10L9 17.5l6.5-9H10z"/></symbol>
+  <symbol id="i-wx" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.8v1.1M2.8 7h1.1M4 4l.8.8M10.2 4l-.8.8"/><path d="M4.9 8.4A2.6 2.6 0 0 1 9.3 6"/><path d="M7.2 16h7.6a2.9 2.9 0 0 0 .3-5.8 4.4 4.4 0 0 0-8.4.6A2.6 2.6 0 0 0 7.2 16z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="3.3"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></symbol>
   <symbol id="i-chk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
   <symbol id="i-shield" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3.5l11 4v8.5c0 7-4.7 12.3-11 14.5C10.7 28.3 6 23 6 16V7.5z"/><path d="M12 17l3.5 3.5L22.5 13"/></symbol>
@@ -837,7 +893,7 @@ button,a,.tile,.vs{touch-action:manipulation}
 <section class="band tour center" id="ilha">
  <div class="wrap">
   <h2 class="rv">Tudo numa ilha.</h2>
-  <p class="lead rv" style="--d:.08s">Nove telas, um gesto. Escolha uma aba e use como no app.</p>
+  <p class="lead rv" style="--d:.08s">Dez telas, um gesto. Escolha uma aba e use como no app.</p>
   <div class="tstage rv" style="--d:.12s">
    <div class="tbox" id="tbox"><div class="isl-slot" data-isl="tour"></div></div>
    <div class="chiprow" id="chiprow"></div>
@@ -863,20 +919,23 @@ button,a,.tile,.vs{touch-action:manipulation}
 </section>
 
 <section class="band wid" id="widgets">
- <div class="wrap wgrid">
-  <div>
-   <h2 class="rv">Widgets que vivem na sua área de trabalho.</h2>
-   <p class="lead rv" style="--d:.08s;color:#A1A1A6">Cada widget é um cartão solto, com a sua própria cor. Eles ficam presos no papel de parede, atrás das janelas, e não somem quando você aperta Win+D.</p>
+ <div class="wrap wgrid v3">
+  <div class="wtop">
+   <div>
+    <h2 class="rv">Widgets que vivem na sua área de trabalho.</h2>
+    <p class="lead rv" style="--d:.08s;color:#A1A1A6">Cada widget é um cartão solto, com a sua própria cor. Eles ficam presos no papel de parede, atrás das janelas, e não somem quando você aperta Win+D.</p>
+   </div>
    <ul class="wl rv" style="--d:.14s">
     <li><b>Arraste para onde quiser.</b> Ou peça “Organizar agora” e ele arruma tudo em colunas, sem sobrepor.</li>
     <li><b>Mude o tamanho pelo canto</b>, de 60% a 180%.</li>
-    <li><b>Relógio, clima, tarefas, sistema, calendário e música</b>, além de lembretes, hábitos e timers.</li>
-    <li><b>Dois visuais:</b> cartões coloridos como estes ou uma coluna preta no estilo da ilha.</li>
+    <li><b>Relógio de ponteiros ou de números, calendário pequeno ou largo, agenda do dia, clima, tarefas, música, água, hábitos, timers, lembretes e sistema.</b></li>
+    <li><b>Dois visuais:</b> cartões coloridos como estes ou uma coluna preta no estilo da ilha. Das reuniões, só a hora, nunca o nome.</li>
    </ul>
   </div>
   <div class="desk rv" style="--d:.1s" aria-label="Widgets do Dudu na área de trabalho, exemplo">
    <div class="dcol"><div data-w="clima"></div><div data-w="tarefas"></div><div data-w="sistema"></div></div>
-   <div class="dcol"><div class="pair"><div data-w="relogio"></div><div data-w="calendario"></div></div><div data-w="musica"></div></div>
+   <div class="dcol"><div class="pair"><div data-w="relogio"></div><div data-w="calendario"></div></div><div data-w="musica"></div><div class="pair"><div data-w="agua"></div><div data-w="habito"></div></div></div>
+   <div class="dcol"><div class="pair"><div data-w="relnum"></div><div data-w="timer"></div></div><div data-w="agenda"></div><div data-w="calw"></div></div>
   </div>
  </div>
 </section>
@@ -1200,6 +1259,10 @@ button,a,.tile,.vs{touch-action:manipulation}
     </div>
    </div>
 
+   <div class="pane" data-p="tempo" hidden>
+    <div class="wx" data-k="wx" role="img" aria-label="Tempo em Curitiba, exemplo: 22 graus e chuva fraca, próximas horas e próximos 5 dias"></div>
+   </div>
+
    <div class="pane" data-p="noticias" hidden>
     <div class="nw" data-k="nw">
      <div class="nwl"><span class="cap">Em destaque</span><p data-k="nhead"></p><small data-k="nwhen"></small><button class="c2 pri" data-act="ouvir">Ouvir manchetes</button></div>
@@ -1269,6 +1332,7 @@ button,a,.tile,.vs{touch-action:manipulation}
     <button class="tb" role="tab" data-tab="agenda" aria-label="Agenda" title="Agenda"><svg><use href="#i-cal"/></svg><span>Agenda</span></button>
     <button class="tb" role="tab" data-tab="foco" aria-label="Foco" title="Foco"><svg><use href="#i-moon"/></svg><span>Foco</span></button>
     <button class="tb" role="tab" data-tab="musica" aria-label="Música" title="Música"><svg><use href="#i-mus"/></svg><span>Música</span></button>
+    <button class="tb" role="tab" data-tab="tempo" aria-label="Tempo" title="Tempo"><svg><use href="#i-wx"/></svg><span>Tempo</span></button>
     <button class="tb" role="tab" data-tab="noticias" aria-label="Notícias" title="Notícias"><svg><use href="#i-news"/></svg><span>Notícias</span></button>
     <button class="tb" role="tab" data-tab="apps" aria-label="Apps" title="Apps"><svg><use href="#i-apps"/></svg><span>Apps</span></button>
     <button class="tb" role="tab" data-tab="controles" aria-label="Controles" title="Controles"><svg><use href="#i-ctl"/></svg><span>Controles</span></button>
@@ -1299,6 +1363,15 @@ button,a,.tile,.vs{touch-action:manipulation}
   return '<svg viewBox="0 0 118 118" role="img" aria-label="Relógio, 16:11"><circle cx="59" cy="59" r="59" fill="#fff"/>' + t + hand(28, 4, '#1C1917', 125.5, 0) + hand(42, 3, '#1C1917', 66, 0) + hand(46, 1.5, '#F97316', 228, 10) + '<circle cx="59" cy="59" r="3.5" fill="#F97316"/></svg>';
  };
  const W = {
+  relnum: () => { let t = ''; for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; t += '<text x="' + (59 + 44 * Math.sin(a)).toFixed(1) + '" y="' + (59 - 44 * Math.cos(a) + 4.5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">' + i + '</text>'; }
+   const hand = (len, w, c, ang) => '<line x1="59" y1="59" x2="59" y2="' + (59 - len) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" transform="rotate(' + ang + ' 59 59)"/>';
+   return '<div class="wc relogio" style="background:linear-gradient(#2A6E48,#174A30)"><svg viewBox="0 0 118 118" role="img" aria-label="Relógio de números, 16:11"><defs><radialGradient id="rg1"><stop offset="0" stop-color="#2F7850"/><stop offset="1" stop-color="#1A5236"/></radialGradient></defs><circle cx="59" cy="59" r="57" fill="url(#rg1)" stroke="rgba(255,255,255,.2)"/>' + t + hand(26, 4, '#fff', 125.5) + hand(38, 3, '#fff', 66) + hand(44, 1.5, '#FF9F1C', 228) + '<circle cx="59" cy="59" r="3.5" fill="#FF9F1C"/></svg></div>'; },
+  agua: () => '<div class="wc" style="background:linear-gradient(#2F6FD6,#1D4FB8);color:#fff"><div class="lb" style="color:#DBEAFE">Água</div><div class="t2" style="align-items:center;margin-top:6px"><div><div class="num" style="font-size:24px">1,2 L</div><div style="color:#DBEAFE;font-size:12px">de 2 L</div></div><div class="ring" style="width:50px;height:50px;margin:0"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="56.5 94.2"/></svg><b><svg viewBox="0 0 20 20" style="width:16px;height:16px;transform:none" fill="#fff"><path d="M10 2.5s-5 5.6-5 9.2a5 5 0 0 0 10 0c0-3.6-5-9.2-5-9.2z"/></svg></b></div></div><span class="btn2" style="margin-top:14px">+ dose</span></div>',
+  habito: () => '<div class="wc" style="background:#0F766E;color:#fff"><div class="lb" style="color:#CCFBF1">Levantar</div><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="35.3 94.2"/></svg><b>3/8</b></div><div style="text-align:center;color:#CCFBF1;font-size:12px;margin-top:4px">clique para somar</div></div>',
+  timer: () => '<div class="wc" style="background:#C2410C;color:#fff"><div class="lb" style="color:#FFEDD5">Timer · Massa</div><div class="num mono" style="font-size:34px;margin-top:22px">08:42</div><div style="color:#FFEDD5;font-size:12px;margin-top:6px">toca às 16:20</div></div>',
+  agenda: () => '<div class="wc wide" style="background:linear-gradient(#EEF8F3,#E0F1E8);color:#10241C"><div class="ag"><div><div class="lb" style="color:#0E6B41">Próximo</div><div style="font-weight:700;font-size:14px;margin-top:6px">Reunião</div><div class="num" style="font-size:34px;margin-top:2px">16:30</div><div style="color:#3C5A4E;font-size:12px;margin-top:4px">Faltam 19 min</div></div><ul><li style="color:#3C5A4E"><span>14:00</span><span>Reunião</span></li><li class="on"><span>16:30</span><span>Reunião</span></li><li><span>17:00</span><span>Ligar pro dentista</span></li><li><span>18:30</span><span>Reunião</span></li></ul></div></div>',
+  calw: () => { const d = []; [29, 30].forEach(x => d.push('<span class="p">' + x + '</span>')); for (let i = 1; i <= 31; i++) d.push('<span' + (i === 9 ? ' class="t"' : '') + '>' + i + '</span>'); d.push('<span class="p">1</span><span class="p">2</span>');
+   return '<div class="wc wide calw" style="background:#fff;color:#1C1917"><div><div class="lb" style="color:#DC2626">Quarta</div><div class="num" style="font-size:34px;margin-top:2px">9</div><div class="ev"><i style="background:#2563EB"></i><span><b>16:30</b> Reunião</span></div><div class="ev"><i style="background:#16A34A"></i><span><b>17:00</b> Dentista</span></div><div style="color:#57534E;font-size:12px;margin-top:6px">+ 1 hoje</div></div><div><div class="lb" style="color:#DC2626">Dezembro</div><div class="mg">' + ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map(x => '<span class="h">' + x + '</span>').join('') + d.join('') + '</div></div></div>'; },
   relogio: () => '<div class="wc relogio" style="background:#0B0B0C">' + clock() + '</div>',
   clima: () => '<div class="wc wide" style="background:#1D4ED8;color:#fff"><div class="t2"><div><div class="lb" style="color:#DBEAFE">Curitiba</div><div class="num" style="font-size:34px;margin-top:2px">27°</div></div><div style="text-align:right"><span style="display:inline-block;width:20px;height:20px">' + sun('#fff') + '</span><div style="font-size:12px;font-weight:600">Sol entre nuvens</div><div style="font-size:12px;color:#DBEAFE">máx 28°  mín 17°</div></div></div><div class="hrs">' +
    [['17h', 26, sun], ['18h', 24, cloud], ['19h', 22, cloud], ['20h', 21, moon], ['21h', 20, moon]].map(h => '<div><span style="color:#DBEAFE">' + h[0] + '</span>' + h[2]('#fff') + '<b>' + h[1] + '°</b></div>').join('') + '</div></div>',
@@ -1306,7 +1379,7 @@ button,a,.tile,.vs{touch-action:manipulation}
   sistema: () => '<div class="wc wide" style="background:#0B0B0C;color:#fff"><div class="lb" style="color:#A1A1AA">Sistema</div>' +
    [['CPU', 21], ['Memória', 58], ['Disco', 64], ['Bateria', 100]].map(r => '<div class="sy"><span>' + r[0] + '</span><div class="br"><i style="width:' + r[1] + '%"></i></div><span>' + r[1] + '%</span></div>').join('') + '</div>',
   calendario: () => '<div class="wc" style="background:#fff;color:#1C1917"><div class="lb" style="color:#DC2626">Quarta</div><div class="num" style="font-size:40px;margin-top:2px">9</div><div style="color:#57534E">Dezembro</div><div style="margin-top:10px;font-size:12px">Livre o resto do dia.</div></div>',
-  musica: () => '<div class="wc wide musica" style="color:#fff"><div class="cov"></div><div style="padding-top:2px;min-width:0"><div style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Back in Black</div><div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.85)">AC/DC</div><div class="t2" style="margin-top:10px;font-size:12px;font-weight:600;color:rgba(255,255,255,.85)"><span>1:42</span><span>4:15</span></div><div class="br" style="background:rgba(255,255,255,.24);height:4px;margin-top:3px"><i style="width:40%"></i></div><div class="ctr"><svg viewBox="0 0 16 16" fill="#fff"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg><span class="pl"><svg viewBox="0 0 16 16" fill="#111"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></span><svg viewBox="0 0 16 16" fill="#fff"><path d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg></div></div></div>'
+  musica: () => '<div class="wc wide musica" style="color:#fff"><div class="cov"></div><div style="padding-top:2px;min-width:0"><div style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Café das Sete</div><div style="font-size:12px;font-weight:600;color:rgba(255,255,255,.85)">Banda Exemplo</div><div class="t2" style="margin-top:10px;font-size:12px;font-weight:600;color:rgba(255,255,255,.85)"><span>1:42</span><span>4:15</span></div><div class="br" style="background:rgba(255,255,255,.24);height:4px;margin-top:3px"><i style="width:40%"></i></div><div class="ctr"><svg viewBox="0 0 16 16" fill="#fff"><path d="M3 3h2v10H3zM14 3v10L6 8z"/></svg><span class="pl"><svg viewBox="0 0 16 16" fill="#111"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></span><svg viewBox="0 0 16 16" fill="#fff"><path d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg></div></div></div>'
  };
  document.querySelectorAll('[data-w]').forEach(el => { const f = W[el.dataset.w]; if (f) el.innerHTML = f(); });
 
@@ -1332,7 +1405,8 @@ button,a,.tile,.vs{touch-action:manipulation}
   dudu: ['Conversa.', 'A pergunta pequena em cima e a resposta grande no meio. Fale com “Ei, Dudu” ou escreva. Ele usa Claude, Gemini, Groq ou OpenAI.'],
   agenda: ['Agenda.', 'O dia numa linha do tempo e o mês num calendário. Lê o Outlook que já está aberto e nunca mostra o nome da reunião sem você pedir.'],
   foco: ['Foco.', 'Escolha de 5 a 60 minutos, comece e o Dudu segura as distrações. Pause, some 5 minutos ou pare quando quiser.'],
-  musica: ['Música.', 'O Spotify ou 15 rádios ao vivo, com o disco girando na cor da estação. Favoritas primeiro e volume que baixa quando você fala.'],
+  musica: ['Música.', 'O Spotify ou as suas rádios ao vivo, com o disco girando na cor da estação. Favoritas primeiro e volume que baixa quando você fala.'],
+  tempo: ['Tempo.', 'Agora, as próximas horas com o gráfico da temperatura e os próximos 5 dias, com umidade, vento, UV e nascer e pôr do sol.'],
   noticias: ['Notícias.', 'Manchetes do Brasil e do mundo, atualizadas a cada 15 minutos. “Ouvir manchetes” lê as cinco principais.'],
   apps: ['Apps.', 'Print, recorte, gravação da tela, texto de imagens, conta-gotas e até nove atalhos seus.'],
   controles: ['Controles.', 'Brilho, volume, Wi-Fi, Bluetooth, mudo e modo de energia, sem abrir as Configurações do Windows.'],
@@ -1341,6 +1415,32 @@ button,a,.tile,.vs{touch-action:manipulation}
 
  // ---------- a ilha (um componente, duas cópias: herói e tour) ----------
  const tpl = document.getElementById('isl-tpl');
+ // ---------- aba Tempo (dados de exemplo) ----------
+ const WXI = {
+  sol: '<circle cx="10" cy="10" r="3.4"/><path d="M10 2.4v1.6M10 16v1.6M2.4 10H4M16 10h1.6M4.6 4.6l1.1 1.1M14.3 14.3l1.1 1.1M4.6 15.4l1.1-1.1M14.3 5.7l1.1-1.1"/>',
+  solnuvem: '<path d="M7 2.8v1.1M2.8 7h1.1M4 4l.8.8M10.2 4l-.8.8"/><path d="M4.9 8.4A2.6 2.6 0 0 1 9.3 6"/><path d="M7.2 16h7.6a2.9 2.9 0 0 0 .3-5.8 4.4 4.4 0 0 0-8.4.6A2.6 2.6 0 0 0 7.2 16z"/>',
+  nuvem: '<path d="M6 15.5h8.5a3.3 3.3 0 0 0 .3-6.6A5 5 0 0 0 5.2 9.6 3 3 0 0 0 6 15.5z"/>',
+  chuva: '<path d="M6 12.6h8.5a3.1 3.1 0 0 0 .3-6.2A4.7 4.7 0 0 0 5.3 7 2.8 2.8 0 0 0 6 12.6z"/><path d="M7 15l-.8 2M10.2 15l-.8 2M13.4 15l-.8 2"/>',
+  raio: '<path d="M6 12.6h8.5a3.1 3.1 0 0 0 .3-6.2A4.7 4.7 0 0 0 5.3 7 2.8 2.8 0 0 0 6 12.6z"/><path d="M10.6 13.2 9 15.8h2.4l-1.6 2.6"/>',
+  luanuvem: '<path d="M10.4 5.6A3.3 3.3 0 0 1 6 2.9a3.6 3.6 0 1 0 4.4 2.7z"/><path d="M7.2 16.6h7.6a2.9 2.9 0 0 0 .3-5.8 4.4 4.4 0 0 0-8.4.6 2.6 2.6 0 0 0 .5 5.2z"/>'
+ };
+ const wi = (k, c) => '<svg class="wi" viewBox="0 0 20 20" fill="none" stroke="' + (c || '#F2F4F8') + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + WXI[k] + '</svg>';
+ const HRS = [['Agora', 22, 'chuva'], ['17h', 22, 'chuva'], ['18h', 21, 'nuvem'], ['19h', 20, 'nuvem'], ['20h', 19, 'luanuvem'], ['21h', 18, 'luanuvem']];
+ const DAYS = [['Hoje', 'chuva', 17, 24], ['Qui', 'solnuvem', 16, 26], ['Sex', 'sol', 18, 29], ['Sáb', 'raio', 19, 27], ['Dom', 'nuvem', 17, 25]];
+ const chart = () => {
+  const xs = HRS.map((h, i) => 20 + i * 52), lo = 16, hi = 24, ys = HRS.map(h => 40 - (h[1] - lo) / (hi - lo) * 30);
+  let d = 'M' + xs[0] + ' ' + ys[0];
+  for (let i = 1; i < xs.length; i++) { const mx = (xs[i - 1] + xs[i]) / 2; d += ' C' + mx + ' ' + ys[i - 1] + ' ' + mx + ' ' + ys[i] + ' ' + xs[i] + ' ' + ys[i]; }
+  return '<svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D8CFF" stop-opacity=".45"/><stop offset="1" stop-color="#4D8CFF" stop-opacity="0"/></linearGradient></defs><path d="' + d + ' L' + xs[5] + ' 48 L' + xs[0] + ' 48Z" fill="url(#wxg)"/><path d="' + d + '" fill="none" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/>' + xs.map((x, i) => '<circle cx="' + x + '" cy="' + ys[i] + '" r="' + (i ? 2 : 3.2) + '" fill="' + (i ? '#fff' : '#4D8CFF') + '" stroke="#fff" stroke-width="' + (i ? 0 : 1.4) + '" vector-effect="non-scaling-stroke"/>').join('') + '</svg>';
+ };
+ const wmin = 16, wmax = 29, pct = (v) => ((v - wmin) / (wmax - wmin) * 100).toFixed(1) + '%';
+ const pin = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M8 14.5s4.5-4.2 4.5-7.6a4.5 4.5 0 0 0-9 0c0 3.4 4.5 7.6 4.5 7.6z"/><circle cx="8" cy="6.9" r="1.6"/></svg>';
+ const rise = (up) => '<svg viewBox="0 0 16 16" fill="none" stroke="#C9CBD1" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2 12.5h12M4.5 12.5a3.5 3.5 0 0 1 7 0"/><path d="' + (up ? 'M8 2.5v3.6M6.4 4 8 2.5 9.6 4' : 'M8 2.5v3.6M6.4 4.6 8 6.1l1.6-1.5') + '"/></svg>';
+ tpl.content.querySelector('[data-k=wx]').innerHTML =
+  '<div class="wxa"><div class="city">' + pin + 'Curitiba, Paraná</div><div class="now"><b>22°</b>' + wi('chuva') + '</div><p class="d">Chuva fraca</p><p>Máx 24° · Mín 17°</p><p>Sensação de 23°</p><div class="sun"><span>' + rise(true) + '05:31</span><span>' + rise(false) + '19:22</span></div></div>' +
+  '<div class="wxh"><h4>Próximas horas</h4><div class="hr">' + HRS.map(h => '<div><span>' + h[0] + '</span>' + wi(h[2]) + '<b>' + h[1] + '°</b></div>').join('') + '</div><div class="ch">' + chart() + '</div><div class="ft"><div>Umidade<b>88%</b></div><div>Vento<b>12 km/h</b></div><div>UV 2<b>Baixo</b></div></div></div>' +
+  '<div class="wxd"><h4>Próximos 5 dias</h4><ul>' + DAYS.map((d, i) => '<li><span>' + d[0] + '</span>' + wi(d[1]) + '<em>' + d[2] + '°</em><span class="rg"><i style="left:' + pct(d[2]) + ';right:calc(100% - ' + pct(d[3]) + ')"></i>' + (i ? '' : '<u style="left:' + pct(22) + '"></u>') + '</span><b>' + d[3] + '°</b></li>').join('') + '</ul></div>';
+
  const islands = [];
  function makeIsland(slot) {
   const isl = tpl.content.firstElementChild.cloneNode(true);
@@ -1588,8 +1688,8 @@ button,a,.tile,.vs{touch-action:manipulation}
 
  // ---------- tour: botões e legenda ----------
  const chipRow = document.getElementById('chiprow'), tcap = document.getElementById('tcap');
- const ORDER = ['inicio', 'dudu', 'agenda', 'foco', 'musica', 'noticias', 'apps', 'controles', 'lists'];
- const NAMES = { inicio: 'Início', dudu: 'Conversa', agenda: 'Agenda', foco: 'Foco', musica: 'Música', noticias: 'Notícias', apps: 'Apps', controles: 'Controles', lists: 'Hábitos e tarefas' };
+ const ORDER = ['inicio', 'dudu', 'agenda', 'foco', 'musica', 'tempo', 'noticias', 'apps', 'controles', 'lists'];
+ const NAMES = { inicio: 'Início', dudu: 'Conversa', agenda: 'Agenda', foco: 'Foco', musica: 'Música', tempo: 'Tempo', noticias: 'Notícias', apps: 'Apps', controles: 'Controles', lists: 'Hábitos e tarefas' };
  chipRow.innerHTML = ORDER.map(id => '<button aria-pressed="false" data-tab="' + id + '">' + NAMES[id] + '</button>').join('');
  chipRow.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) tour.show(b.dataset.tab); });
  tour.onTab = (id) => {
