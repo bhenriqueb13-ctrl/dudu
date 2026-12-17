@@ -461,6 +461,118 @@ footer{background:var(--tint);color:var(--soft);font-size:12.5px;line-height:1.5
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:24px}
 footer b{color:var(--ink);display:block;margin-bottom:6px;font-size:13px}
 .sample{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+/* ===================== Dudu 2026: barra, temas, música, rádios, identidade e Home ===================== */
+.v2d{background:#000;color:#F5F5F7;--ink:#F5F5F7;--bg:#000;--soft:#A1A1A6;--line:#2A2A2D;--card:#161617;--tint:#0D0D0E;--acc:#F5A25D}
+.v2d .lead{color:#A1A1A6}
+.eyebrow{display:block;font-size:14px;font-weight:600;letter-spacing:.01em;color:var(--acc);margin-bottom:12px}
+/* papel de parede próprio (curvas de cor), atrás da barra e da ilha */
+.wall{position:relative;border-radius:28px;overflow:hidden;isolation:isolate;background:#1B1440}
+.wall::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 60% at 12% 30%,#FFE3C8 0,transparent 60%),radial-gradient(30% 70% at 28% 70%,#FF7A2E 0,transparent 70%),radial-gradient(26% 80% at 47% 40%,#FFF4EA 0,transparent 70%),radial-gradient(30% 80% at 62% 60%,#4DB3F2 0,transparent 70%),radial-gradient(35% 90% at 82% 40%,#2B2F7A 0,transparent 75%),radial-gradient(30% 70% at 98% 80%,#FF9A4D 0,transparent 70%),linear-gradient(115deg,#F4EEE6,#FF8A45 25%,#FFF 40%,#5AB8F0 58%,#2B2F7A 80%,#FF9A4D);filter:saturate(1.05);transform:rotate(-4deg)}
+.wall.calm::before{filter:saturate(.9) brightness(.92)}
+.bstage{margin-top:48px;padding:clamp(70px,9vw,120px) clamp(12px,3vw,40px) clamp(18px,2.4vw,30px);display:grid;place-items:end center;min-height:clamp(220px,26vw,330px)}
+.bstage img{width:100%;max-width:1201px;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25));transition:opacity .35s ease}
+.bstage img.fade{opacity:0}
+.v2swipe{display:none;color:var(--soft);font-size:13px;margin-top:10px}
+@media(max-width:760px){.bstage{overflow-x:auto;place-items:end start;scrollbar-width:none;overscroll-behavior-x:contain}.bstage::-webkit-scrollbar{display:none}.bstage img{width:900px;max-width:none}.v2swipe{display:block}}
+/* seletor em pílulas (o mesmo .dpick, agora em claro e escuro) */
+.dpick{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.dpick small{color:var(--soft);font-size:15px;min-width:5.5em}
+.dpick button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s,border-color .2s,transform .2s var(--e)}
+.dpick button:hover{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.dpick button:active{transform:scale(.96)}
+.dpick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dpick i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.center .dpick{justify-content:center}
+/* recursos em linha, sem caixas */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:36px 32px;margin-top:64px}
+.feat svg{width:28px;height:28px;color:var(--acc);margin-bottom:12px}
+.feat h3{font-size:19px}
+.feat p{color:var(--soft);font-size:16px;margin-top:6px}
+/* duas colunas: imagem e texto */
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(64px,8vw,110px)}
+.duo.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.duo h3{font-size:clamp(26px,3vw,36px);letter-spacing:-.025em}
+.duo p{color:var(--soft);font-size:17px;margin-top:12px}
+.duo .wl{margin-top:20px}
+.shot{border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
+.shot img{width:100%;height:auto}
+@media(max-width:860px){.duo,.duo.flip{grid-template-columns:1fr}.duo.flip>:first-child{order:2}}
+/* temas: um desktop com a ilha em cima e a barra embaixo */
+.desk2{margin-top:48px;aspect-ratio:16/9;max-height:720px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:0 3% 2.4%}
+.desk2 .disl{width:58%;max-width:684px;height:auto;border-radius:0 0 26px 26px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));transition:opacity .3s}
+.desk2 .dbar{width:100%;max-width:1201px;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.25));transition:opacity .3s}
+.desk2 .fade{opacity:0}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin-top:22px}
+.picks .dpick{margin-top:0}
+@media(max-width:860px){.picks{grid-template-columns:1fr}.desk2{aspect-ratio:auto;gap:28px;padding:0 0 16px;overflow-x:auto;align-items:flex-start;scrollbar-width:none}.desk2::-webkit-scrollbar{display:none}.desk2 .disl{width:min(684px,92vw);margin:0 auto}.desk2 .dbar{width:900px;max-width:none}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr));gap:24px;margin-top:56px;border-top:1px solid var(--line);padding-top:32px}
+.facts b{display:block;font:600 clamp(32px,3.4vw,44px)/1 "SF Pro Display",-apple-system,Inter,"Segoe UI",sans-serif;letter-spacing:-.03em}
+.facts span{display:block;color:var(--soft);font-size:15px;margin-top:8px}
+/* letras: a ilha com a música tocando (demonstração em HTML) */
+.ly{margin:56px auto 0;max-width:820px;display:grid;justify-items:center;gap:26px}
+.ly-isl{width:100%;max-width:720px;aspect-ratio:720/318;background:radial-gradient(90% 120% at 30% 120%,rgba(180,40,80,.55),transparent 60%),#0B0B0E;border-radius:0 0 34px 34px;padding:14px 22px;display:grid;grid-template-rows:auto 1fr;color:#fff;font:14px/1.3 "Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;box-shadow:0 40px 80px -30px rgba(200,60,90,.45),0 0 0 1px rgba(255,255,255,.06);text-align:left;overflow:hidden}
+.ly-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.ly-top img{width:34px;height:28px}
+.ly-top span:last-child{justify-self:end}
+.ly-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px;align-items:center;min-height:0}
+.ly-head{display:flex;gap:12px;align-items:center}
+.ly-art{width:54px;height:54px;border-radius:12px;flex:none;background:radial-gradient(70% 70% at 30% 25%,rgba(255,255,255,.55),transparent 60%),linear-gradient(135deg,#FF7A45,#6A3CD8)}
+.ly-head b{display:block;font:600 17px "Segoe UI Variable Display","Segoe UI",Inter,sans-serif}
+.ly-head small{color:#B9BCC6;font-size:13px}
+.ly-prog{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:16px;font:600 12.5px "Cascadia Mono",Consolas,monospace;color:#C9CCD4}
+.ly-prog i{height:4px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.ly-prog i b{display:block;height:100%;width:38%;background:#fff;border-radius:2px;transition:width 2.6s linear}
+.ly-ctl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:14px}
+.ly-ctl svg{width:17px;height:17px}
+.ly-ctl .pl{width:44px;height:44px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.ly-lines{position:relative;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.ly-track{position:absolute;left:0;right:0;top:50%;transition:transform .7s var(--e)}
+.ly-track p{margin:0;padding:5px 0;font-size:15px;color:rgba(255,255,255,.55);transition:color .5s,font-size .5s var(--e),font-weight .5s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly-track p.on{color:#fff;font:600 21px/1.25 "Segoe UI Variable Display","Segoe UI",Inter,sans-serif}
+.ly-pill{display:flex;align-items:center;gap:10px;background:#000;color:#fff;border-radius:0 0 22px 22px;padding:8px 16px 10px 10px;width:min(340px,100%);font:13.5px "Segoe UI",Inter,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.ly-pill .ly-art{width:26px;height:26px;border-radius:7px}
+.ly-pill span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:#FF6B8B;border-radius:1px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+#temas .wl,#radios .wl{color:var(--soft)}#temas .wl b,#radios .wl b{color:var(--ink)}
+.lynote{color:var(--soft);font-size:14px;max-width:44em;margin:22px auto 0}
+@media(max-width:640px){.ly-isl{aspect-ratio:auto;padding:12px 14px 18px;border-radius:0 0 26px 26px}.ly-body{grid-template-columns:1fr}.ly-lines{height:150px}}
+/* rádios: adicionar pelo site (demonstração) */
+.radd{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px;box-shadow:0 30px 60px -40px rgba(0,0,0,.35)}
+.radd label{font-size:13px;color:var(--soft)}
+.rrow{display:flex;gap:10px}
+.rfield{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:flex;align-items:center;padding:0 14px;font-size:16px;overflow:hidden;white-space:nowrap}
+.caret{display:inline-block;width:1.5px;height:20px;background:var(--acc);margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.rbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;white-space:nowrap}
+.rres{min-height:52px;display:flex;align-items:center;gap:12px;border-radius:14px;padding:0 14px;background:var(--tint);font-size:15px;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .5s var(--e)}
+.rres.on{opacity:1;transform:none}
+.rres i{width:28px;height:28px;border-radius:50%;background:#2E9D5B;color:#fff;display:grid;place-items:center;flex:none}
+.rres i svg{width:15px;height:15px}
+.rres small{display:block;color:var(--soft);font-size:13px}
+.rstack{display:grid;gap:18px}
+.rres i.spin svg{animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* identidade: escolha o modelo */
+.pets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-top:28px}
+.pets figure{margin:0;background:var(--tint);border-radius:28px;padding:20px 14px 18px;text-align:center;transition:transform .5s var(--e)}
+.pets figure:hover{transform:translateY(-4px)}
+.pets img{width:100%;max-width:190px;margin:0 auto 8px;height:auto}
+.pets figcaption{font-size:15px;font-weight:600}
+.pets figcaption span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.pets[hidden]{display:none}
+@media(max-width:760px){.pets{grid-template-columns:repeat(2,1fr)}}
+/* Home */
+.hstage{margin-top:48px;padding:0 clamp(12px,4vw,60px) clamp(48px,7vw,96px);display:grid;justify-items:center}
+.hstage img{width:100%;max-width:820px;height:auto;border-radius:0 0 34px 34px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4));transition:opacity .3s}
+.hstage img.fade{opacity:0}
+.hcap{color:var(--soft);font-size:16px;margin-top:16px;min-height:1.5em}
+/* herói: a barra no pé da tela */
+.hbar{position:absolute;left:50%;bottom:7%;width:min(82%,1040px);height:auto;transform:translateX(-50%);filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));pointer-events:none}
+.screen.withbar .hw{bottom:28%}
+@media(max-width:1024px){.hbar{display:none}.screen.withbar .hw{bottom:7%}}
 /* ===================== celular ===================== */
 html{-webkit-tap-highlight-color:transparent}
 button,a,.tile,.vs{touch-action:manipulation}
@@ -629,33 +741,6 @@ button,a,.tile,.vs{touch-action:manipulation}
  .end img{width:120px}
 }
 @media(max-width:360px){.tb{min-width:34px;padding:0 6px}.home{grid-template-rows:150px 120px}.ap3 button{font-size:12.5px}}
-.dock{background:#000;color:#F5F5F7}
-.dock .lead{color:#A1A1A6}
-.dshot{margin-top:44px;border-radius:28px;overflow:hidden;background:#111;box-shadow:0 40px 80px -40px rgba(91,50,196,.55)}
-.dshot img{display:block;width:100%;height:auto}
-.dswipe{display:none;color:#A1A1A6;font-size:13px;margin-top:10px}
-@media(max-width:760px){.dshot{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}.dshot::-webkit-scrollbar{display:none}.dshot img{width:980px;max-width:none}.dswipe{display:block}}
-.dpick{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
-.dpick small{color:#A1A1A6;font-size:15px;min-width:5.5em}
-.dpick button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #2A2A2D;background:#161617;color:#F5F5F7;font:inherit;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
-.dpick button:hover{border-color:#5A5A5F}
-.dpick button[aria-pressed=true]{background:#F5F5F7;color:#000;border-color:#F5F5F7}
-.dpick button:focus-visible{outline:2px solid #F5A25D;outline-offset:2px}
-.dpick i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
-.dfeat{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:28px;margin-top:56px}
-.dfeat h3{font-size:21px}.dfeat p{color:#A1A1A6;font-size:17px;margin-top:6px}
-.lnch{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
-.lnch h3{font-size:clamp(26px,3vw,34px)}.lnch>div>p{color:#A1A1A6;font-size:17px;margin-top:12px}
-.lmock{position:relative;border-radius:28px;overflow:hidden;padding:60px 20px 22px;background:linear-gradient(135deg,#1E3A8A,#4C1D95 55%,#9A3412)}
-.lmock::before{content:"";position:absolute;inset:0;background:rgba(5,6,26,.42)}
-.lmock>*{position:relative}
-.lsearch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:min(60%,280px);height:30px;border-radius:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#DCE0EC;font-size:13px;display:flex;align-items:center;padding:0 12px}
-.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px}
-.lf{text-align:center;font-size:12.5px;color:#fff;font-weight:600}
-.lf div{aspect-ratio:1.2;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.2);padding:9px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start;margin-bottom:6px}
-.lf i{aspect-ratio:1;border-radius:6px;display:block;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.lf span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:820px){.lnch{grid-template-columns:1fr}}
 @media(max-width:420px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.lf:nth-child(n+7){display:none}}
 .robo{margin-top:56px;background:linear-gradient(160deg,#141826,#2A2D3A);color:#F5F5F7;border-radius:32px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,40px);align-items:center}
 .robo>img{width:clamp(150px,22vw,240px);height:auto}
@@ -716,7 +801,7 @@ button,a,.tile,.vs{touch-action:manipulation}
  <div class="wrap">
   <a class="logo" href="#topo"><img src="img/feliz.png" alt="">Dudu</a>
   <nav class="links" id="links" aria-label="Seções">
-   <a href="#conheca">Conheça</a><a href="#ilha">A ilha</a><a href="#voz">Voz</a><a href="#widgets">Widgets</a><a href="#doca">Doca</a><a href="#vida">Ele tem vida</a><a href="#privacidade">Privacidade</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
+   <a href="#conheca">Conheça</a><a href="#ilha">A ilha</a><a href="#voz">Voz</a><a href="#widgets">Widgets</a><a href="#barra">Barra</a><a href="#temas">Temas</a><a href="#musica">Música</a><a href="#vida">Personalize</a><a href="#privacidade">Privacidade</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a>
   </nav>
   <a class="btn pri" href="#preco">Comprar</a>
   <button class="mbtn" id="mbtn" aria-label="Abrir o menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
@@ -730,15 +815,16 @@ button,a,.tile,.vs{touch-action:manipulation}
   <div class="hcopy" id="hcopy">
    <img class="pet" src="img/feliz.png" alt="">
    <h1>O cachorro que mora no topo da sua tela.</h1>
-   <p class="lead">Diga “Ei, Dudu”. Ele anota, lembra, toca música, mexe no PC e responde o que você perguntar, numa ilha preta que abre quando você passa o mouse.</p>
+   <p class="lead">Um assistente pessoal para o Windows. Diga “Ei, Dudu”: ele anota, lembra, toca música, mexe no PC e responde o que você perguntar. Agora com uma barra de tarefas e temas do seu jeito.</p>
    <div class="acts"><a class="btn pri" href="comprar.html">Comprar por R$ 49,90</a><a class="lk" href="#ilha">Ver a ilha funcionando</a></div>
   </div>
 
-  <div class="screen" id="screen">
+  <div class="screen withbar" id="screen">
    <svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170 C180 110 330 150 480 120 S800 60 1000 110 1200 90 1200 90 V300 H0Z" fill="#5A3F6E" opacity=".55"/><path d="M0 220 C220 170 420 210 640 180 S980 150 1200 190 V300 H0Z" fill="#3C2A45" opacity=".8"/><path d="M0 262 C260 236 520 258 760 244 S1060 232 1200 250 V300 H0Z" fill="#1E1520"/></svg>
    <div class="stage" id="stage"><div class="isl-slot" data-isl="hero"></div></div>
    <div class="hw hw-l" data-w="relogio"></div>
    <div class="hw hw-r" data-w="calendario"></div>
+   <img class="hbar" src="img/v2/barra-noite.png" width="1201" height="157" alt="" decoding="async">
    <p class="hint"><span class="h-m">Passe o mouse e clique.</span><span class="h-t">Toque nos cartões e deslize o menu da ilha.</span> Os dados são de exemplo.</p>
   </div>
  </div>
@@ -810,39 +896,97 @@ button,a,.tile,.vs{touch-action:manipulation}
  </div>
 </section>
 
-<section class="band dock" id="doca">
+<section class="band v2d" id="barra">
  <div class="wrap">
-  <h2 class="rv">Uma doca no pé da tela.</h2>
-  <p class="lead rv" style="--d:.08s">Hora, data, clima, música e tarefas numa barra só, com os seus programas ao lado. Ela aparece quando você encosta o mouse embaixo e some quando um app está em tela cheia.</p>
-  <div class="dshot rv" style="--d:.12s"><img id="dimg" src="img/doca-visual-meianoite.jpg" width="1500" height="230" alt="Doca do Dudu no visual Meia-noite, com dados de exemplo"></div>
-  <p class="dswipe">Deslize para ver a doca inteira.</p>
-  <div class="dpick" role="group" aria-label="Visual da doca" id="dvis"><small>Visual</small><button type="button" data-img="visual-meianoite" data-name="no visual Meia-noite" aria-pressed="true"><i style="background:#1D1B4E"></i>Meia-noite</button><button type="button" data-img="visual-aurora" data-name="no visual Aurora" aria-pressed="false"><i style="background:#0A2F2C"></i>Aurora</button><button type="button" data-img="visual-grafite" data-name="no visual Grafite" aria-pressed="false"><i style="background:#2A2D31"></i>Grafite</button><button type="button" data-img="visual-nuvem" data-name="no visual Nuvem" aria-pressed="false"><i style="background:#E6DDFE"></i>Nuvem</button><button type="button" data-img="visual-brisa" data-name="no visual Brisa" aria-pressed="false"><i style="background:#D9F3FA"></i>Brisa</button><button type="button" data-img="visual-petala" data-name="no visual Pétala" aria-pressed="false"><i style="background:#FFD7DE"></i>Pétala</button></div>
-  <div class="dpick" role="group" aria-label="Relógio da doca" id="dclk"><small>Relógio</small><button type="button" data-img="relogio-led" data-name="com o relógio LED" aria-pressed="true">LED</button><button type="button" data-img="relogio-ponteiros" data-name="com o relógio Ponteiros" aria-pressed="false">Ponteiros</button><button type="button" data-img="relogio-colorido" data-name="com o relógio Colorido" aria-pressed="false">Colorido</button><button type="button" data-img="relogio-numeros" data-name="com o relógio Números" aria-pressed="false">Números</button><button type="button" data-img="relogio-flip" data-name="com o relógio Placas" aria-pressed="false">Placas</button><button type="button" data-img="relogio-digital" data-name="com o relógio Digital" aria-pressed="false">Digital</button></div>
-  <div class="dfeat">
-   <div class="rv"><h3>Seus programas, um clique</h3><p>Fixe os favoritos. Os abertos ganham uma bolinha. Clique para abrir, trazer para a frente ou minimizar.</p></div>
-   <div class="rv" style="--d:.06s"><h3>Em qualquer borda</h3><p>Embaixo, em cima, à esquerda ou à direita, na altura que você quiser.</p></div>
-   <div class="rv" style="--d:.12s"><h3>Você escolhe os módulos</h3><p>Dudu, hora, calendário, clima, música, tarefas, agenda, sistema, foco e hábitos. Da reunião, só a hora, nunca o nome.</p></div>
-   <div class="rv" style="--d:.18s"><h3>Sem a barra do Windows, se quiser</h3><p>Uma opção esconde a barra. A tecla Windows continua abrindo o Iniciar, e a barra sempre volta ao fechar o Dudu.</p></div>
+  <span class="eyebrow rv">Novo · Barra de tarefas</span>
+  <h2 class="rv">Uma barra que mostra o seu dia.</h2>
+  <p class="lead rv" style="--d:.08s">Hora, clima, música, foco e tarefas ao lado dos seus programas. Ela entra no lugar da barra do Windows, e você escolhe cada cartão.</p>
+  <div class="wall bstage rv" style="--d:.12s"><img id="bimg" src="img/v2/barra-widgets.png" width="1303" height="157" alt="Barra do Dudu com hora e clima, previsão de 3 dias, CPU e memória, uso do PC e água, com dados de exemplo" loading="lazy" decoding="async"></div>
+  <p class="v2swipe">Deslize para ver a barra inteira.</p>
+  <div class="dpick" role="group" aria-label="Exemplos de barra" id="bpick"><small>Exemplo</small><button type="button" aria-pressed="true" data-src="barra-widgets" data-w="1303" data-alt="Barra do Dudu com hora e clima, previsão de 3 dias, CPU e memória, uso do PC e água">Clima e sistema</button><button type="button" aria-pressed="false" data-src="barra-noite" data-w="1201" data-alt="Barra do Dudu com relógio, clima, música, próxima tarefa e foco">Música e foco</button><button type="button" aria-pressed="false" data-src="barra-widgets2" data-w="1209" data-alt="Barra do Dudu com relógio de placas, calendário, clima detalhado, tarefa e hábitos">Dia organizado</button><button type="button" aria-pressed="false" data-src="barra-pilula" data-w="1014" data-alt="Barra do Dudu no modelo Pílula, fina, com apps, música, tarefas, clima e relógio">Modelo Pílula</button></div>
+  <div class="feat">
+   <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="7" height="10" rx="2"/><rect x="12" y="7" width="9" height="10" rx="2"/></svg><h3>Widgets do seu jeito</h3><p>20 cartões para pôr, tirar e arrastar: relógios, calendário, clima, música, tarefas, hábitos, água e uso do PC.</p></div>
+   <div class="rv" style="--d:.06s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3>Relógio e calendário</h3><p>LED, ponteiros, placas, números ou digital. O calendário abre a agenda do mês.</p></div>
+   <div class="rv" style="--d:.12s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/></svg><h3>Foco e tarefas</h3><p>Sessões de foco com pausa, e a próxima tarefa sempre à vista. Clique para ver a lista.</p></div>
+   <div class="rv" style="--d:.18s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M14 18h5"/></svg><h3>Seus apps, com lupa</h3><p>Fixados, abertos e em pastas. Os ícones crescem perto do mouse, e o app da frente ganha uma marca.</p></div>
   </div>
-  <div class="lnch">
-   <div class="rv">
-    <h3>Todos os seus apps, em pastas.</h3>
-    <p>Clique no Dudu da doca e os programas do PC aparecem na tela inteira, separados sozinhos em pastas. Digite o nome e aperte Enter.</p>
-    <ul class="wl">
-     <li><b>Seu papel de parede ao fundo</b>, desfocado como vidro. Ou azul e roxo, ou o preto do Dudu Noite.</li>
-     <li><b>Jeito mesa</b>, com a data grande, o clima e a música, claro ou escuro no botão de sol e lua.</li>
-     <li><b>Recentes primeiro.</b> O botão direito fixa o app na doca.</li>
-    </ul>
+ </div>
+</section>
+
+<section class="band" id="temas">
+ <div class="wrap">
+  <span class="eyebrow rv">Novo · Temas</span>
+  <h2 class="rv">Sua interface, suas regras.</h2>
+  <p class="lead rv" style="--d:.08s">A barra e a ilha mudam de roupa em separado. Do vidro transparente ao preto puro, claro ou escuro.</p>
+  <div class="wall desk2 rv" style="--d:.12s">
+   <img class="disl" id="timg-i" src="img/v2/isl-pordosol.png" width="684" height="302" alt="Ilha do Dudu na cor Pôr do sol, com dados de exemplo" loading="lazy" decoding="async">
+   <img class="dbar" id="timg-b" src="img/v2/barra-liquido.png" width="1201" height="157" alt="Barra do Dudu no tema Líquido, transparente, com dados de exemplo" loading="lazy" decoding="async">
+  </div>
+  <div class="picks">
+   <div class="dpick" role="group" aria-label="Tema da barra" id="tpick-b"><small>Barra</small><button type="button" aria-pressed="true" data-src="barra-liquido" data-name="Líquido, transparente"><i style="background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(60,70,90,.5))"></i>Líquido</button><button type="button" aria-pressed="false" data-src="barra-noite" data-name="Noite"><i style="background:#14142A"></i>Noite</button><button type="button" aria-pressed="false" data-src="barra-meianoite" data-name="Meia-noite"><i style="background:#1D1B4E"></i>Meia-noite</button><button type="button" aria-pressed="false" data-src="barra-aurora" data-name="Aurora"><i style="background:#0A2F2C"></i>Aurora</button><button type="button" aria-pressed="false" data-src="barra-perola" data-name="Pérola, clara"><i style="background:#F2F3F7"></i>Pérola</button><button type="button" aria-pressed="false" data-src="barra-nuvem" data-name="Nuvem, clara"><i style="background:#E6DDFE"></i>Nuvem</button></div>
+   <div class="dpick" role="group" aria-label="Cor da ilha" id="tpick-i"><small>Ilha</small><button type="button" aria-pressed="true" data-src="isl-pordosol" data-name="Pôr do sol"><i style="background:radial-gradient(circle at 20% 90%,#B43A4E,#1A0B10)"></i>Pôr do sol</button><button type="button" aria-pressed="false" data-src="isl-roxo" data-name="Roxo"><i style="background:radial-gradient(circle at 20% 90%,#6B3FD8,#120B1F)"></i>Roxo</button><button type="button" aria-pressed="false" data-src="isl-floresta" data-name="Verde-floresta"><i style="background:radial-gradient(circle at 20% 90%,#1F8A5A,#08140E)"></i>Floresta</button><button type="button" aria-pressed="false" data-src="isl-oceano" data-name="Oceano"><i style="background:radial-gradient(circle at 20% 90%,#1F6FB8,#07101C)"></i>Oceano</button><button type="button" aria-pressed="false" data-src="home-cartoes" data-name="Noite, preta"><i style="background:#0B0B0E"></i>Noite</button></div>
+  </div>
+  <div class="duo flip">
+   <div class="rv"><h3>Trocar é um clique.</h3><p>Botão direito na barra, “Temas da barra…”. Você vê cada tema em miniatura, escolhe a cor de destaque e, se mudar de ideia, desfaz.</p>
+    <ul class="wl"><li><b>11 temas na barra</b>, escuros, claros e um de vidro.</li><li><b>14 superfícies</b> para a ilha, o Iniciar e as configurações.</li><li><b>Transparência</b> ajustável, sempre com o texto legível.</li></ul></div>
+   <div class="shot rv" style="--d:.1s;max-width:600px;justify-self:center"><img src="img/v2/painel-temas.png" width="594" height="480" alt="Painel Temas da barra com 11 temas em miniatura e cores de destaque" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="facts rv">
+   <div><b>11</b><span>temas da barra</span></div>
+   <div><b>14</b><span>superfícies da ilha</span></div>
+   <div><b>8</b><span>cores de destaque</span></div>
+   <div><b>4,5:1</b><span>contraste mínimo do texto, até no vidro</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band v2d center" id="musica">
+ <div class="wrap">
+  <span class="eyebrow rv">Novo · Letras</span>
+  <h2 class="rv">Sua música em destaque.</h2>
+  <p class="lead rv" style="--d:.08s">Com o Spotify tocando, a letra corre junto com a música, na ilha. Fechada, ela mostra a linha que está sendo cantada.</p>
+  <div class="ly rv" style="--d:.12s" id="ly" role="img" aria-label="Demonstração: a ilha do Dudu mostrando a letra de uma música de exemplo, linha por linha">
+   <div class="ly-pill" aria-hidden="true"><i class="ly-art"></i><span id="ly-pl">Deixa a música tocar mais alto</span><span class="eq"><i></i><i></i><i></i></span></div>
+   <div class="ly-isl" aria-hidden="true">
+    <div class="ly-top"><span style="font:600 12px Consolas,monospace;color:#C9CCD4">QUI 17 DEZ</span><img src="img/fones.png" alt=""><span style="font:600 13px Consolas,monospace">09:23</span></div>
+    <div class="ly-body">
+     <div><div class="ly-head"><i class="ly-art"></i><div><b>Café das Sete</b><small>Banda Exemplo</small></div></div>
+      <div class="ly-prog"><span id="ly-t">1:16</span><i><b id="ly-bar"></b></i><span>3:23</span></div>
+      <div class="ly-ctl"><svg><use href="#i-prev"/></svg><span class="pl"><svg><use href="#i-pause"/></svg></span><svg><use href="#i-next"/></svg></div></div>
+     <div class="ly-lines"><div class="ly-track" id="ly-track"></div></div>
+    </div>
    </div>
-   <div class="lmock rv" style="--d:.1s" role="img" aria-label="Tela de apps do Dudu com pastas, exemplo"><div class="lsearch">Buscar apps</div><div class="lgrid"><div class="lf"><div><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i><i style="background:linear-gradient(145deg,#8B5CF6,#14B8A6)"></i><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i></div><span>Recentes</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#22C55E,#8B5CF6)"></i><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Produtividade</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i><i style="background:linear-gradient(145deg,#8B5CF6,#14B8A6)"></i><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i></div><span>Internet</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Conversas</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#8B5CF6,#14B8A6)"></i><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i><i style="background:linear-gradient(145deg,#F97316,#F59E0B)"></i><i style="background:linear-gradient(145deg,#22C55E,#8B5CF6)"></i><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i></div><span>Música e vídeo</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Imagem e design</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#EC4899,#3B82F6)"></i><i style="background:linear-gradient(145deg,#F97316,#F59E0B)"></i><i style="background:linear-gradient(145deg,#22C55E,#8B5CF6)"></i><i style="background:linear-gradient(145deg,#EF4444,#EC4899)"></i><i style="background:linear-gradient(145deg,#06B6D4,#F97316)"></i><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i></div><span>Desenvolvimento</span></div><div class="lf"><div><i style="background:linear-gradient(145deg,#14B8A6,#22C55E)"></i><i style="background:linear-gradient(145deg,#3B82F6,#EF4444)"></i><i style="background:linear-gradient(145deg,#F59E0B,#06B6D4)"></i></div><span>Jogos</span></div></div></div>
+  </div>
+  <p class="lynote rv">Música e letra de exemplo. As letras vêm do LRCLIB, um acervo aberto, quando a música está lá. A opção começa desligada e só o nome, o artista e a duração da música saem do seu PC.</p>
+ </div>
+</section>
+
+<section class="band" id="radios">
+ <div class="wrap">
+  <div class="duo" style="margin-top:0">
+   <div class="rv">
+    <span class="eyebrow">Novo · Suas rádios</span>
+    <h2>Suas rádios favoritas.</h2>
+    <p class="lead">Cole o site da rádio. O Dudu acha a transmissão ao vivo sozinho e ela entra na lista.</p>
+    <ul class="wl" style="color:var(--soft)"><li><b style="color:var(--ink)">Sem endereço técnico.</b> O site oficial basta. Se não achar, ele procura num diretório aberto.</li><li><b style="color:var(--ink)">Pela voz.</b> “Toca a Rádio Praia”, “próxima rádio”, “que música é essa?”.</li><li><b style="color:var(--ink)">Favoritas primeiro</b>, na ilha, na barra e nos widgets.</li></ul>
+   </div>
+   <div class="rstack rv" style="--d:.1s">
+    <div class="radd" id="radd" role="img" aria-label="Demonstração: colando o site de uma rádio, o Dudu encontra a transmissão e adiciona Rádio Praia à lista">
+     <label>Site da rádio</label>
+     <div class="rrow"><div class="rfield"><span id="r-typed"></span><i class="caret"></i></div><span class="rbtn">Adicionar</span></div>
+     <div class="rres" id="r-res"><i id="r-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i><div><b id="r-name">Rádio Praia</b><small id="r-sub">ao vivo · achada pelo site</small></div></div>
+    </div>
+    <div class="shot"><img src="img/v2/radios.png" width="684" height="302" alt="Aba Rádios da ilha com dez rádios de exemplo e estrelas de favorita" loading="lazy" decoding="async"></div>
+   </div>
   </div>
  </div>
 </section>
 
 <section class="band" id="vida">
  <div class="wrap">
-  <h2 class="rv">Ele tem vida.</h2>
-  <p class="lead rv" style="--d:.08s">O Dudu respira, pisca, olha para o mouse e muda de cara conforme a conversa. E se veste sozinho pelo que está acontecendo no seu dia.</p>
+  <span class="eyebrow rv">Novo · Personalize</span>
+  <h2 class="rv">Seu assistente, sua identidade.</h2>
+  <p class="lead rv" style="--d:.08s">Ele tem vida: o Dudu respira, pisca, olha para o mouse e muda de cara conforme a conversa. E se veste sozinho pelo que está acontecendo no seu dia.</p>
   <div class="dogs">
    <div class="dog rv"><img src="img/fones.png" alt="Dudu de fones"><b>Com música</b><span>põe os fones e dança</span></div>
    <div class="dog rv" style="--d:.05s"><img src="img/frio.png" alt="Dudu de cachecol"><b>No frio</b><span>cachecol a partir de 18°</span></div>
@@ -850,6 +994,21 @@ button,a,.tile,.vs{touch-action:manipulation}
    <div class="dog rv" style="--d:.15s"><img src="img/festa.png" alt="Dudu de chapéu de festa"><b>Meta batida</b><span>chapéu e pulinho</span></div>
    <div class="dog rv" style="--d:.2s"><img src="img/ouvindo.png" alt="Dudu ouvindo"><b>Ouvindo</b><span>orelha em pé</span></div>
    <div class="dog rv" style="--d:.25s"><img src="img/pensando.png" alt="Dudu pensando"><b>Pensando</b><span>enquanto a IA responde</span></div>
+  </div>
+  <div class="duo" style="margin-top:clamp(56px,7vw,96px);grid-template-columns:1fr">
+   <div class="rv"><h3>Monte o seu Dudu.</h3><p>No estúdio Personalizar o Dudu você escolhe o modelo, as cores e os acessórios, e vê o resultado na hora, em todos os lugares onde ele aparece.</p>
+    <div class="dpick" role="group" aria-label="Modelo do mascote" id="ppick"><button type="button" aria-pressed="true" data-set="pets-dog">Cachorro</button><button type="button" aria-pressed="false" data-set="pets-bot">Robô</button></div></div>
+  </div>
+  <div class="pets" id="pets-dog">
+   <figure class="rv"><img src="img/v2/pet-dudu.png" width="440" height="368" alt="Dudu tricolor de coleira vermelha" loading="lazy" decoding="async"><figcaption>Tricolor<span>o Dudu de verdade</span></figcaption></figure>
+   <figure class="rv" style="--d:.05s"><img src="img/v2/pet-caramelo-oculos.png" width="440" height="368" alt="Dudu caramelo de óculos e coleira azul" loading="lazy" decoding="async"><figcaption>Caramelo<span>com óculos</span></figcaption></figure>
+   <figure class="rv" style="--d:.1s"><img src="img/v2/pet-creme-laco.png" width="440" height="368" alt="Dudu creme com laço" loading="lazy" decoding="async"><figcaption>Creme<span>com laço</span></figcaption></figure>
+   <figure class="rv" style="--d:.15s"><img src="img/v2/pet-cinza-gravata.png" width="440" height="368" alt="Dudu cinza de gravata" loading="lazy" decoding="async"><figcaption>Cinza<span>de gravata</span></figcaption></figure>
+  </div>
+  <div class="pets" id="pets-bot" hidden>
+   <figure><img src="img/v2/pet-robo-branco.png" width="440" height="368" alt="Dudu robô branco e dourado com olhos de LED laranja" loading="lazy" decoding="async"><figcaption>Branco e dourado<span>olhos laranja</span></figcaption></figure>
+   <figure><img src="img/v2/pet-robo-grafite.png" width="440" height="368" alt="Dudu robô grafite com olhos de LED azuis" loading="lazy" decoding="async"><figcaption>Grafite<span>olhos azuis</span></figcaption></figure>
+   <figure><img src="img/v2/pet-robo-prata.png" width="440" height="368" alt="Dudu robô prata" loading="lazy" decoding="async"><figcaption>Prata<span>13 caras de LED</span></figcaption></figure>
   </div>
   <div class="extra">
    <div class="rv"><h3>Do seu jeito</h3><p>7 pelagens, coleira em 6 cores com plaquinha, óculos, gravata, bandana, laço ou flor. Luz e sombra de verdade.</p></div>
@@ -863,6 +1022,22 @@ button,a,.tile,.vs{touch-action:manipulation}
     <p>As mesmas orelhas, com uma tela no rosto e olhos de LED que mudam de cara: 13 caras, de rindo a chorando. Quatro acabamentos e várias cores de olho, escolhidos no estúdio Personalizar o Dudu.</p>
     <div class="rfaces"><figure><img src="img/robo-carinho.png" width="440" height="368" alt="">Carinho</figure><figure><img src="img/robo-conseguiu.png" width="440" height="368" alt="">Conseguiu!</figure></div>
    </div>
+  </div>
+ </div>
+</section>
+
+<section class="band v2d center" id="home">
+ <div class="wrap">
+  <span class="eyebrow rv">Novo · Início</span>
+  <h2 class="rv">Uma Home do seu jeito.</h2>
+  <p class="lead rv" style="--d:.08s">Abra a ilha e escolha como o seu dia aparece. Passe de um visual para o outro com a roda do mouse.</p>
+  <div class="wall calm hstage rv" style="--d:.12s"><img id="himg" src="img/v2/home-cartoes.png" width="684" height="302" alt="Início da ilha no visual Cartões: tarefas, música e foco, com dados de exemplo" loading="lazy" decoding="async"></div>
+  <div class="dpick" role="group" aria-label="Visual do Início" id="hpick"><button type="button" aria-pressed="true" data-src="home-cartoes" data-cap="Três cartões que você escolhe e arrasta: tarefas, clima, música, agenda, foco, hábitos ou notícias." data-alt="Início da ilha no visual Cartões: tarefas, música e foco">Cartões</button><button type="button" aria-pressed="false" data-src="home-relogio" data-cap="A hora grande, o que vem a seguir e a bolinha para conversar com o Dudu." data-alt="Início da ilha no visual Relógio, com a hora grande e a música">Relógio</button><button type="button" aria-pressed="false" data-src="home-mostradores" data-cap="Três mostradores com anel: a música, as tarefas feitas e o foco." data-alt="Início da ilha no visual Mostradores, com música, tarefas e foco">Mostradores</button></div>
+  <p class="hcap" id="hcap" aria-live="polite">Três cartões que você escolhe e arrasta: tarefas, clima, música, agenda, foco, hábitos ou notícias.</p>
+  <div class="duo" style="text-align:left">
+   <div class="shot rv" style="max-width:560px;justify-self:center"><img src="img/v2/iniciar.png" width="630" height="637" alt="Iniciar do Dudu com busca, abas Todos os apps, Fixados e Recentes, ícones e arquivos recentes" loading="lazy" decoding="async"></div>
+   <div class="rv" style="--d:.1s"><h3>Seus apps, organizados.</h3><p>O Iniciar do Dudu é compacto: busca de apps e arquivos, todos os apps em páginas, os fixados e os recentes. Os ícones vêm em alta resolução, nítidos em qualquer escala de tela.</p>
+    <ul class="wl"><li><b>Pastas na barra</b>: junte apps e abra num painel.</li><li><b>Fixe com o botão direito</b>, no Iniciar e na barra.</li><li><b>Desfazer</b> em tudo que você tira.</li></ul></div>
   </div>
  </div>
 </section>
@@ -883,10 +1058,9 @@ button,a,.tile,.vs{touch-action:manipulation}
    <div><b>Print, recorte e gravação</b><span>Com a Ferramenta de Captura do Windows.</span></div>
    <div><b>Texto da tela</b><span>Copia o texto de qualquer imagem, no próprio PC.</span></div>
    <div><b>Conta-gotas</b><span>Pega a cor de qualquer ponto da tela.</span></div>
-   <div><b>Pix</b><span>Guarda e copia a sua chave quando você pede.</span></div>
    <div><b>Dólar, contas e tradução</b><span>“Quanto tá o dólar?” “Quanto é 15% de 230?”</span></div>
    <div><b>Memória</b><span>“Lembra que eu não como carne.” Fica só no PC.</span></div>
-   <div><b>Temas</b><span>Cristal, Noite, Oceano, Ameixa e Âmbar, e quatro estilos de ilha.</span></div>
+   <div><b>Ilha em qualquer tela</b><span>No centro, num canto ou na borda, no monitor que você escolher.</span></div>
    <div><b>Backup</b><span>Exporte e leve tudo para outro computador.</span></div>
    <div><b>Atalhos</b><span>Ctrl+Alt+V para falar, Ctrl+Alt+T para abrir a ilha.</span></div>
   </div>
@@ -950,7 +1124,9 @@ button,a,.tile,.vs{touch-action:manipulation}
    <details><summary>Funciona no Mac ou no Linux?</summary><p>Não. O Dudu é feito para o Windows 10 e 11, e é por isso que ele consegue mexer no brilho, no Wi-Fi e no modo de energia.</p></details>
    <details><summary>Ele escuta tudo o que eu falo?</summary><p>Ele só presta atenção depois do “Ei, Dudu”, e essa parte é reconhecida no próprio PC. Durante reuniões, o que você fala não vai para o registro.</p></details>
    <details><summary>Usa o meu WhatsApp?</summary><p>Só pelo caminho oficial: mostra as notificações do WhatsApp Desktop e abre conversas com o texto pronto. Sem QR Code e sem risco para o seu número.</p></details>
-   <details><summary>A doca substitui a barra do Windows?</summary><p>Ela fica acima da barra do Windows. Se você quiser, uma opção esconde a barra; a tecla Windows continua abrindo o Iniciar, e a barra volta quando você desliga a opção ou fecha o Dudu.</p></details>
+   <details><summary>A barra do Dudu substitui a barra do Windows?</summary><p>Sim, por padrão ela fica no lugar da barra do Windows e reserva o espaço dela. Se preferir, uma opção mantém a barra do Windows. Ela sempre volta quando você fecha o Dudu.</p></details>
+   <details><summary>As letras funcionam com qualquer música?</summary><p>Com as músicas que estão no LRCLIB, um acervo aberto de letras sincronizadas. Quando não há letra, a ilha mostra só a música. A opção começa desligada.</p></details>
+   <details><summary>Quais rádios vêm com o Dudu?</summary><p>Você adiciona as suas: cole o site da rádio e ele acha a transmissão ao vivo. As rádios tocam com os anúncios delas.</p></details>
    <details><summary>Dá para levar meus dados para outro PC?</summary><p>Sim. Em Ajustes você exporta tarefas, notas, hábitos e preferências e importa no outro computador. As chaves das IAs ficam de fora, por segurança.</p></details>
    <details><summary>Aparece um aviso azul do Windows ao instalar?</summary><p>Se aparecer “O Windows protegeu o computador”, clique em Mais informações e em Executar assim mesmo.</p></details>
   </div>
@@ -970,7 +1146,7 @@ button,a,.tile,.vs{touch-action:manipulation}
  <div class="wrap">
   <div><b>Dudu</b><p>Assistente de desktop para Windows, feito no Brasil.</p><p><a href="mailto:bhenrique@hotmail.com.br" style="color:inherit">bhenrique@hotmail.com.br</a></p></div>
   <div><b>Marcas</b><p>Spotify, Outlook, WhatsApp, Teams, Zoom e as IAs citadas são marcas dos seus donos. O Dudu não tem ligação com elas.</p></div>
-  <p class="sample">O link de compra desta página é de exemplo. As telas da ilha, dos widgets e da doca usam dados de exemplo.</p>
+  <p class="sample">O link de compra desta página é de exemplo. As telas da ilha, da barra, dos widgets e do Iniciar usam dados de exemplo. Músicas, letras e rádios mostradas são fictícias.</p>
  </div>
 </footer>
 
@@ -985,7 +1161,7 @@ button,a,.tile,.vs{touch-action:manipulation}
    <div class="pane" data-p="inicio">
     <div class="home">
      <button class="tile t-task" data-go="lists:tarefas"><span class="cap">Tarefas</span><span class="num" data-k="pend">2</span><span class="sub">pendentes</span></button>
-     <button class="tile t-radio" data-go="musica"><span class="cap">Rádio</span><span class="ttl" data-k="title">Promiscuous</span><span class="sub" data-k="sub">Nelly Furtado, Timbaland · Rádio Pop2K</span><span class="pb"><svg data-k="ppi"><use href="#i-pause"/></svg></span></button>
+     <button class="tile t-radio" data-go="musica"><span class="cap">Rádio</span><span class="ttl" data-k="title">Café das Sete</span><span class="sub" data-k="sub">Banda Exemplo · Rádio Aurora</span><span class="pb"><svg data-k="ppi"><use href="#i-pause"/></svg></span></button>
      <div class="alt">
       <button class="tile t-focus on" data-go="foco"><span class="cap">Foco</span><span class="num" data-k="ftime">25:00</span><span class="sub" data-k="fstate">Pronto</span><span class="pb s"><svg><use href="#i-play"/></svg></span></button>
       <button class="tile t-hab" data-go="lists:habitos"><span class="cap">Hábitos</span><span class="num" data-k="goals">0/3</span><span class="sub">metas hoje</span></button>
@@ -1032,7 +1208,7 @@ button,a,.tile,.vs{touch-action:manipulation}
      <div class="mart"><div class="vinyl"></div></div>
      <div class="mr">
       <div class="seg" data-seg="mu"><i class="si"></i><button class="on" data-v="tocando">Tocando</button><button data-v="radios">Rádios</button></div>
-      <div class="mt"><small data-k="msub">Nelly Furtado, Timbaland · Rádio Pop2K · Rádio</small><b data-k="mtitle">Promiscuous</b><span class="live">● AO VIVO</span></div>
+      <div class="mt"><small data-k="msub">Banda Exemplo · Rádio Aurora · Rádio</small><b data-k="mtitle">Café das Sete</b><span class="live">● AO VIVO</span></div>
       <div class="stl" data-k="stl"></div>
       <div class="mctl"><button data-act="prev" aria-label="Estação anterior"><svg><use href="#i-prev"/></svg></button><button class="pp" data-act="pp" aria-label="Pausar"><svg data-k="ppm"><use href="#i-pause"/></svg></button><button data-act="next" aria-label="Próxima estação"><svg><use href="#i-next"/></svg></button></div>
      </div>
@@ -1150,8 +1326,8 @@ button,a,.tile,.vs{touch-action:manipulation}
  document.querySelectorAll('[data-w]').forEach(el => { const f = W[el.dataset.w]; if (f) el.innerHTML = f(); });
 
  // ---------- dados de exemplo da ilha ----------
- const STATIONS = [['Pop2K', '#55B8EC'], ['Pop', '#F472B6'], ['Rock', '#EF4444'], ['Lo-Fi', '#A78BFA'], ['Sertanejo', '#F59E0B'], ['Pagode', '#22C55E'], ['Hits', '#FB7185'], ['Smash', '#F97316'], ['Tropical', '#2DD4BF'], ['80s', '#E879F9'], ['Love Songs', '#FDA4AF'], ['Rap', '#FACC15'], ['Gospel', '#93C5FD'], ['Clássicos', '#D6D3D1'], ['Eletrônica', '#38BDF8']];
- const SONGS = { 'Pop2K': ['Promiscuous', 'Nelly Furtado, Timbaland'], 'Rock': ['Back in Black', 'AC/DC'], 'Lo-Fi': ['Late Night Study', 'Chillhop'], 'Pop': ['Levitating', 'Dua Lipa'], 'Sertanejo': ['Evidências', 'Chitãozinho & Xororó'], '80s': ['Take On Me', 'a-ha'] };
+ const STATIONS = [['Rádio Aurora', '#55B8EC'], ['Jazz da Tarde', '#F472B6'], ['Rock 24h', '#EF4444'], ['Lo-fi Estudo', '#A78BFA'], ['Samba Raiz', '#F59E0B'], ['Pop Brasil', '#22C55E'], ['Notícias Agora', '#FB7185'], ['Rádio Praia', '#2DD4BF'], ['Indie Café', '#E879F9'], ['Clássica FM', '#D6D3D1']];
+ const SONGS = { 'Rádio Aurora': ['Café das Sete', 'Banda Exemplo'], 'Rock 24h': ['Estrada Aberta', 'Os Exemplares'], 'Lo-fi Estudo': ['Chuva na Janela', 'Lo-fi de Exemplo'], 'Pop Brasil': ['Verão Inteiro', 'Cantora Exemplo'], 'Samba Raiz': ['Roda de Domingo', 'Grupo Exemplo'], 'Jazz da Tarde': ['Fim de Tarde', 'Trio Exemplo'] };
  const NEWS = {
   brasil: [['Bancos têm horário especial na semana do Natal e do Ano-Novo', 'há 12 min'], ['Previsão indica calor acima da média no Sul até domingo', 'há 25 min'], ['Inscrições para o vestibular de verão terminam na sexta', 'há 41 min'], ['Gasolina fica mais barata nos postos pela terceira semana', 'há 1 h'], ['Feriado prolongado deve movimentar estradas do litoral', 'há 2 h']],
   mundo: [['Países fecham acordo para reduzir o plástico nos oceanos', 'há 8 min'], ['Telescópio registra a imagem mais nítida de uma galáxia distante', 'há 30 min'], ['Neve fora de época fecha aeroportos no norte da Europa', 'há 52 min'], ['Feira de tecnologia mostra robôs que dobram roupas', 'há 1 h'], ['Cientistas descobrem nova espécie de sapo na Amazônia peruana', 'há 3 h']]
@@ -1163,8 +1339,7 @@ button,a,.tile,.vs{touch-action:manipulation}
   [/d[oó]lar/, 'No app eu busco a cotação na hora. Aqui é só um exemplo.'],
   [/timer|minuto/, 'Timer criado. Eu toco um som quando acabar.'],
   [/lembr/, 'Lembrete criado. Eu aviso com um som na hora.'],
-  [/pix/, 'Copiei a sua chave Pix. Ela termina em 4821.'],
-  [/m[uú]sica|toca|r[aá]dio/, 'Tocando a rádio Pop2K.'],
+  [/m[uú]sica|toca|r[aá]dio/, 'Tocando a Rádio Aurora.'],
   [/oi|ol[aá]|bom dia|boa tarde|boa noite/, 'Oi! Estou aqui no topo da tela. É só pedir.']
  ];
  const TOUR = {
@@ -1320,13 +1495,13 @@ button,a,.tile,.vs{touch-action:manipulation}
   k('frange').addEventListener('input', (e) => { const m = +e.target.value; k('fout').textContent = m + ' min'; if (!focus.run) { focus.total = focus.left = m * 60; drawFocus(); } });
 
   // ----- Música e rádios -----
-  const music = { st: 'Pop2K', play: true };
+  const music = { st: 'Rádio Aurora', play: true };
   function drawMusic() {
    const col = (STATIONS.find(s => s[0] === music.st) || STATIONS[0])[1];
    isl.style.setProperty('--st', col);
-   const song = SONGS[music.st] || ['Ao vivo', 'Rádio ' + music.st];
-   k('mtitle').textContent = song[0]; k('msub').textContent = song[1] + ' · Rádio ' + music.st + ' · Rádio';
-   k('title').textContent = song[0]; k('sub').textContent = song[1] + ' · Rádio ' + music.st;
+   const song = SONGS[music.st] || ['Ao vivo', music.st];
+   k('mtitle').textContent = song[0]; k('msub').textContent = song[1] + ' · ' + music.st + ' · Rádio';
+   k('title').textContent = song[0]; k('sub').textContent = song[1] + ' · ' + music.st;
    k('mu').classList.toggle('paused', !music.play);
    const ic = music.play ? '#i-pause' : '#i-play';
    k('ppm').querySelector('use').setAttribute('href', ic); k('ppi').querySelector('use').setAttribute('href', ic);
@@ -1464,7 +1639,6 @@ button,a,.tile,.vs{touch-action:manipulation}
   ['Tarefa: enviar o relatório, urgente', 'Anotei com prioridade alta.', 'feliz'],
   ['Baixa o brilho pra 40', 'Brilho em 40%.', 'neutro'],
   ['Levantei da cadeira', 'Boa! 5 de 8 pausas hoje.', 'festa'],
-  ['Copia meu Pix', 'Copiei. A chave termina em 4821.', 'feliz'],
   ['Por que o céu fica laranja no fim da tarde?', 'Porque a luz atravessa mais ar e o azul se espalha antes de chegar até você.', 'pensando']
  ];
  const says = document.getElementById('says');
@@ -1542,15 +1716,68 @@ button,a,.tile,.vs{touch-action:manipulation}
 </script>
 <script>
 (() => {
- const img = document.getElementById('dimg'), groups = [document.getElementById('dvis'), document.getElementById('dclk')];
- groups.forEach((g, gi) => g.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  groups.forEach((o, oi) => o.querySelectorAll('button').forEach((x, xi) => x.setAttribute('aria-pressed', String(oi === gi ? x === b : (gi === 0 && xi === 0)))));
-  img.src = 'img/doca-' + b.dataset.img + '.jpg';
-  img.alt = 'Doca do Dudu ' + b.dataset.name + ', com dados de exemplo';
- }));
- const pre = () => { groups.forEach(g => g.querySelectorAll('button').forEach(b => { new Image().src = 'img/doca-' + b.dataset.img + '.jpg'; })); };
- if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) { pre(); io.disconnect(); } }, { rootMargin: '400px' }); io.observe(img); }
+ const RMv = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // troca a imagem com um esmaecer curto; o grupo marca o botão escolhido
+ const swap = (img, src, alt) => {
+  if (!img || img.getAttribute('src') === src) return;
+  const go = () => { img.src = src; if (alt) img.alt = alt; img.classList.remove('fade'); };
+  if (RMv) return go();
+  img.classList.add('fade'); const pre = new Image(); pre.onload = pre.onerror = () => setTimeout(go, 120); pre.src = src;
+ };
+ const pick = (id, fn) => {
+  const g = document.getElementById(id); if (!g) return;
+  g.addEventListener('click', (e) => {
+   const b = e.target.closest('button'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+   g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+   fn(b);
+  });
+  const warm = () => g.querySelectorAll('button[data-src]').forEach(b => { new Image().src = 'img/v2/' + b.dataset.src + '.png'; });
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) { warm(); io.disconnect(); } }, { rootMargin: '600px' }); io.observe(g); }
+ };
+ const ex = ', com dados de exemplo';
+ pick('bpick', b => swap(document.getElementById('bimg'), 'img/v2/' + b.dataset.src + '.png', b.dataset.alt + ex));
+ pick('tpick-b', b => swap(document.getElementById('timg-b'), 'img/v2/' + b.dataset.src + '.png', 'Barra do Dudu no tema ' + b.dataset.name + ex));
+ pick('tpick-i', b => swap(document.getElementById('timg-i'), 'img/v2/' + b.dataset.src + '.png', 'Ilha do Dudu na cor ' + b.dataset.name + ex));
+ pick('hpick', b => { swap(document.getElementById('himg'), 'img/v2/' + b.dataset.src + '.png', b.dataset.alt + ex); document.getElementById('hcap').textContent = b.dataset.cap; });
+ pick('ppick', b => ['pets-dog', 'pets-bot'].forEach(id => { document.getElementById(id).hidden = id !== b.dataset.set; }));
+
+ // letras: as linhas sobem uma a uma enquanto a seção está à vista (música e letra de exemplo)
+ const LINES = ['Abri a janela antes do sol', 'e a cidade acordou devagar', '♪', 'Deixa a música tocar mais alto', 'que hoje o dia vai clarear', 'Um bom-dia do lado de dentro', 'Café das sete, cheiro de pão', 'o rádio ligado na estação', '♪', 'Deixa a música tocar mais alto'];
+ const track = document.getElementById('ly-track');
+ if (track) {
+  LINES.forEach(t => { const p = document.createElement('p'); p.textContent = t; track.appendChild(p); });
+  const ps = track.children, pill = document.getElementById('ly-pl'), bar = document.getElementById('ly-bar'), tm = document.getElementById('ly-t');
+  let i = 3, sec = 76, timer = 0;
+  const show = () => {
+   for (let k = 0; k < ps.length; k++) ps[k].classList.toggle('on', k === i);
+   const on = ps[i]; track.style.transform = 'translateY(' + (-(on.offsetTop + on.offsetHeight / 2)) + 'px)';
+   pill.textContent = LINES[i];
+   bar.style.width = Math.min(100, sec / 203 * 100) + '%'; tm.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  };
+  show();
+  const step = () => { i = (i + 1) % LINES.length; sec = i === 0 ? 62 : sec + 4; show(); };
+  if (!RMv && 'IntersectionObserver' in window) new IntersectionObserver((es) => { const v = es.some(x => x.isIntersecting); clearInterval(timer); if (v) timer = setInterval(step, 2600); }).observe(track);
+  addEventListener('resize', show);
+ }
+
+ // rádio: digita o site, procura e acha (demonstração com nome fictício)
+ const typed = document.getElementById('r-typed'), res = document.getElementById('r-res');
+ if (typed && res) {
+  const URL = 'radiopraia.com.br', name = document.getElementById('r-name'), sub = document.getElementById('r-sub'), ico = document.getElementById('r-ico');
+  const icoOk = ico.innerHTML, spin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4a8 8 0 1 0 8 8"/></svg>';
+  let run = 0, busy = false;
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const play = async () => {
+   if (busy) return; busy = true; const me = ++run;
+   if (RMv) { typed.textContent = URL; name.textContent = 'Rádio Praia'; sub.textContent = 'ao vivo · achada pelo site'; ico.innerHTML = icoOk; ico.style.background = '#2E9D5B'; res.classList.add('on'); busy = false; return; }
+   res.classList.remove('on'); typed.textContent = ''; await wait(500);
+   for (const ch of URL) { if (me !== run) return; typed.textContent += ch; await wait(70); }
+   await wait(400); ico.innerHTML = spin; ico.classList.add('spin'); ico.style.background = '#6B7280'; name.textContent = 'Procurando a transmissão…'; sub.textContent = 'lendo o site da rádio'; res.classList.add('on');
+   await wait(1500); ico.classList.remove('spin'); ico.innerHTML = icoOk; ico.style.background = '#2E9D5B'; name.textContent = 'Rádio Praia'; sub.textContent = 'ao vivo · achada pelo site';
+   await wait(4200); busy = false; play();
+  };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) { play(); io.disconnect(); } }, { threshold: .4 }); io.observe(res.parentNode); } else play();
+ }
 })();
 </script>
 </body>
