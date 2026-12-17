@@ -48,7 +48,7 @@ input[aria-invalid=true]{border-color:var(--bad)}
 .os span{color:var(--soft);font-size:14px}
 .note{background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--soft);margin-top:18px;display:flex;gap:10px}
 .note svg{width:18px;height:18px;flex:none;fill:var(--acc);margin-top:2px}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:20px;border-radius:999px;border:0;font:inherit;font-size:18px;font-weight:600;cursor:pointer;background:var(--acc);color:var(--accInk);transition:transform .2s var(--e),filter .2s}
+.btn{display:flex;text-decoration:none;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:20px;border-radius:999px;border:0;font:inherit;font-size:18px;font-weight:600;cursor:pointer;background:var(--acc);color:var(--accInk);transition:transform .2s var(--e),filter .2s}
 .btn:hover{filter:brightness(1.06)}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible,.lk:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:3px}
@@ -68,6 +68,16 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 0;font
 dt{color:var(--soft)}
 dd{margin:0;overflow-wrap:anywhere}
 .total{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-weight:600;font-size:19px}
+.dl{display:grid;gap:12px;margin:18px 0 0;padding:0;list-style:none;counter-reset:n}
+.dl li{display:flex;gap:12px;font-size:16px;color:var(--soft)}
+.dl li::before{counter-increment:n;content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:14px;font-weight:600}
+.dl b{color:var(--ink)}
+.wait{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:16px;margin-top:6px}
+.wait i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--acc);animation:gira .8s linear infinite;flex:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+.again{display:flex;gap:10px;margin-top:10px}
+.again input{flex:1}
+.again .btn{width:auto;margin:0;padding:0 22px;min-height:50px;font-size:16px}
 @media (max-width:640px){.steps span{display:none}.row{grid-template-columns:1fr}.stage{padding:22px;flex-direction:column;align-items:flex-start}.order{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -110,9 +120,10 @@ dd{margin:0;overflow-wrap:anywhere}
   <input id="zap" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000">
   <label>Seu computador</label>
   <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg><div><b>Windows 10 ou 11</b><span>O Dudu é feito para o Windows.</span></div></div>
-  <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.6-4H22v4h-2v3h-3v-3h-4.4A5 5 0 1 0 12.6 10z"/></svg><span>É com este e-mail que você ativa o Dudu. Depois do pagamento, você recebe o link para baixar e é só digitar o e-mail ao abrir o Dudu.</span></div>
+  <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm5.6-4H22v4h-2v3h-3v-3h-4.4A5 5 0 1 0 12.6 10z"/></svg><span>É com este e-mail que você ativa o Dudu. Depois do pagamento, o botão para baixar aparece aqui e o link chega no seu e-mail. O instalador pede este mesmo e-mail.</span></div>
   <button class="btn" type="submit">Próximo →</button>
   <p class="legal">Usamos seus dados só para liberar o Dudu e falar com você sobre o pedido.</p>
+  <a class="lk" href="comprar.html?reenviar">Já comprou? Receber o link para baixar de novo</a>
  </form>
 
  <!-- passo 2 -->
@@ -134,12 +145,36 @@ dd{margin:0;overflow-wrap:anywhere}
   <button class="lk" id="back" type="button">Corrigir meus dados</button>
  </section>
 
+  <!-- depois do pagamento: baixar (comprar.html?baixar=<código> ou a volta do Mercado Pago) -->
+ <section id="p4" class="card" hidden>
+  <h2>Baixar o Dudu</h2>
+  <div class="wait" id="w4"><i aria-hidden="true"></i><span id="w4t">Confirmando o pagamento…</span></div>
+  <div id="d4" hidden>
+   <a class="btn" id="dl" href="#" rel="noopener">Baixar o Dudu para Windows</a>
+   <p class="legal" style="margin-top:8px">Dudu-Setup.exe · cerca de 10 MB · Windows 10 e 11 (64 bits)</p>
+   <ol class="dl">
+    <li><span>Abra o arquivo <b>Dudu-Setup.exe</b> que você baixou.</span></li>
+    <li><span>Se o Windows mostrar <b>"O Windows protegeu o computador"</b>, toque em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</span></li>
+    <li><span>Digite o e-mail da compra, <b id="r-email4"></b>, e toque em <b>Instalar</b>. O Dudu já abre ativado.</span></li>
+   </ol>
+  </div>
+  <p id="m4" style="color:var(--soft)" hidden></p>
+ </section>
+
+ <!-- perdeu o link -->
+ <section id="p5" class="card" hidden>
+  <h2>Receber o link de novo</h2>
+  <p style="color:var(--soft);margin:0">Digite o e-mail da compra. Se houver uma compra confirmada com ele, o link para baixar chega em instantes.</p>
+  <form class="again" id="f5"><label for="e5" style="position:absolute;left:-9999px">E-mail da compra</label><input id="e5" type="email" autocomplete="email" placeholder="voce@exemplo.com" required><button class="btn" type="submit" id="b5">Enviar</button></form>
+  <p id="m5" style="color:var(--soft)" hidden aria-live="polite"></p>
+ </section>
+
  <!-- passo 3 -->
  <section id="p3" class="card" hidden>
   <h2>Pagamento</h2>
   <p style="color:var(--soft)">Abrimos o pagamento seguro do Mercado Pago (Pix ou cartão). Se ele não abrir sozinho, use o botão abaixo.</p>
   <a class="btn" id="pay" href="https://mpago.la/2VGy36m">Pagar com Mercado Pago</a>
-  <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>Depois de pagar, o link para baixar chega no seu e-mail. Ao abrir o Dudu, digite <b id="r-email3"></b> para ativar.</span></div>
+  <div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>Depois de pagar, o botão para baixar aparece nesta página e o link chega no seu e-mail. No instalador, digite <b id="r-email3"></b> para ativar.</span></div>
  </section>
 </main>
 
@@ -195,6 +230,7 @@ $('go').addEventListener('click', async () => {
         fetch(PEDIDOS, { method: 'POST', body: new URLSearchParams({ nome: d.nome, email: d.email, whatsapp: d.whatsapp }) }).then(x => x.json()),
         new Promise(r => setTimeout(() => r(null), 10000))
       ]);
+      if (r && r.pedido) { try { localStorage.setItem('dudu-pedido', r.pedido); } catch (_) {} }
       if (r && r.url && /^https:\/\/(www\.)?(mercadopago\.com\.br|mpago\.la)\//.test(r.url)) url = r.url;
     } catch (_) {}
   }
@@ -202,8 +238,9 @@ $('go').addEventListener('click', async () => {
   passo(3);
   b.disabled = false; b.textContent = 'Ir para o pagamento →';
   location.href = url;});
-const volta = new URLSearchParams(location.search).get('pago');
-if (volta !== null) {
+const qs = new URLSearchParams(location.search);
+const volta = qs.get('pago');
+if (volta === '0' || (volta !== null && !PEDIDOS)) {
   passo(3);
   $('r-email3').textContent = salvo.email || 'o e-mail da compra';
   const [h, s, p] = volta === '1'
@@ -213,6 +250,75 @@ if (volta !== null) {
     : ['O pagamento não foi concluído', 'Nada foi cobrado.', 'Você pode tentar de novo agora.'];
   $('hd').textContent = h; $('sb').textContent = s; $('p3').querySelector('p').textContent = p;
   if (volta === '0') { $('pay').textContent = 'Tentar de novo'; $('pay').href = 'comprar.html'; } else $('pay').hidden = true;
-}</script>
+}
+
+// telas depois do pagamento: só o cartão pedido, com os três passos marcados como feitos
+function mostra(n){
+  [1,2,3,4,5].forEach(i => { $('p'+i).hidden = i !== n; });
+  [1,2,3].forEach(i => { $('s'+i).className = 'done'; $('s'+i).removeAttribute('aria-current'); });
+  if (n === 5) { $('hd').textContent = 'Já comprou o Dudu?'; $('sb').textContent = 'Mandamos o link para baixar de novo.'; }
+}
+const pegar = u => Promise.race([fetch(u).then(x => x.json()), new Promise((_, n) => setTimeout(() => n(), 15000))]);
+function aviso(t, reenviar){
+  $('w4').hidden = true; $('d4').hidden = true;
+  $('m4').hidden = false; $('m4').textContent = t;
+  if (reenviar) $('p5').hidden = false;
+}
+
+// volta do Mercado Pago: confere o pagamento e, liberado, mostra o botão de baixar
+async function confirmar(){
+  const ped = qs.get('external_reference') || (() => { try { return localStorage.getItem('dudu-pedido'); } catch (_) { return null; } })();
+  const pg = qs.get('payment_id') || qs.get('collection_id');
+  mostra(4);
+  $('hd').textContent = 'Obrigado por comprar o Dudu!'; $('sb').textContent = 'Estamos confirmando o pagamento com o Mercado Pago.';
+  if (!ped || !pg) { aviso('Assim que o pagamento for confirmado, o link para baixar chega no seu e-mail (confira também o spam).', true); return; }
+  for (let i = 0; i < 30; i++) {
+    try {
+      const r = await pegar(PEDIDOS + '?pedido=' + encodeURIComponent(ped) + '&pg=' + encodeURIComponent(pg));
+      if (r && r.ok && r.baixar) { try { localStorage.removeItem('dudu-pedido'); } catch (_) {} history.replaceState(null, '', 'comprar.html?baixar=' + r.baixar); baixar(r.baixar); return; }
+      if (r && /reembolsado|não pago/.test(r.situacao || '')) { aviso('O pagamento não foi aprovado. Nada foi cobrado. Você pode tentar de novo.'); return; }
+    } catch (_) {}
+    $('w4t').textContent = i < 3 ? 'Confirmando o pagamento…' : 'Ainda confirmando. Pix e cartão costumam levar menos de um minuto…';
+    await new Promise(r => setTimeout(r, i < 10 ? 3000 : 6000));
+  }
+  aviso('O pagamento ainda está em análise. Assim que for aprovado, o link para baixar chega no seu e-mail (confira também o spam).', true);
+}
+
+// comprar.html?baixar=<código> (o link do e-mail)
+async function baixar(cod){
+  mostra(4);
+  $('hd').textContent = 'Seu Dudu está pronto'; $('sb').textContent = 'Baixe o instalador e digite o e-mail da compra para ativar.';
+  $('w4t').textContent = 'Preparando o seu download…';
+  try {
+    const r = await pegar(PEDIDOS + '?baixar=' + encodeURIComponent(cod));
+    if (r && r.ok && /^https:\/\/drive(\.usercontent)?\.google\.com\//.test(r.url)) {
+      $('w4').hidden = true; $('d4').hidden = false; $('m4').hidden = true; $('p5').hidden = true;
+      $('dl').href = r.url; $('r-email4').textContent = r.email || 'o e-mail da compra';
+      $('dl').focus();
+      return;
+    }
+    const e = r && r.erro;
+    aviso(e === 'limite' ? 'Este link já foi usado muitas vezes. Fale com a gente pelo site para receber outro.'
+      : e === 'bloqueado' ? 'Esta compra foi reembolsada ou cancelada, então o download não está mais disponível.'
+      : e === 'sem-instalador' ? 'O download está sendo atualizado. Tente de novo em alguns minutos.'
+      : 'Este link não é válido. Peça o link de novo com o e-mail da compra.', e !== 'bloqueado' && e !== 'sem-instalador');
+  } catch (_) { aviso('Não conseguimos falar com o servidor agora. Confira a internet e recarregue a página.'); }
+}
+
+$('f5').addEventListener('submit', async e => {
+  e.preventDefault();
+  const m = $('e5').value.trim().toLowerCase();
+  if (!ok(m)) { $('m5').hidden = false; $('m5').textContent = 'Confira o e-mail.'; return; }
+  $('b5').disabled = true;
+  try { await pegar(PEDIDOS + '?reenviar=' + encodeURIComponent(m)); } catch (_) {}
+  $('b5').disabled = false;
+  $('m5').hidden = false; $('m5').textContent = 'Se houver uma compra confirmada com ' + m + ', o link chega em instantes. Confira também o spam.';
+});
+
+// o que a página mostra ao abrir (no fim: as funções acima já existem)
+if (volta !== null && volta !== '0' && PEDIDOS) confirmar();
+else if (qs.get('baixar')) baixar(qs.get('baixar'));
+else if (qs.has('reenviar')) mostra(5);
+</script>
 </body>
 </html>
