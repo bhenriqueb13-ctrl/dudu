@@ -1,13 +1,13 @@
 {
-    "versao":  "2026.12.23",
+    "versao":  "2026.12.23.1",
     "data":  "2026-12-23",
     "novidades":  [
-                      "Aba Saúde com pausas guiadas e água",
-                      "Tarefas com menu, filtros e lixeira",
-                      "Relógio de vidro na área de trabalho",
-                      "Visual Faixa e ilha clara",
-                      "Barra na segunda tela",
-                      "Tradutor que aumenta arrastando a borda"
+                      "Logo e ícone novos",
+                      "Lupa dos ícones da barra mais suave, com o nome do app",
+                      "Responder o WhatsApp direto pela ilha",
+                      "Barra da segunda tela em Pílula ou Cartões",
+                      "Janelas maximizadas: uma escolha para cada tela",
+                      "Cantos dos widgets da barra separados"
                   ],
-    "sha256":  "ef0356aab74eda5dc2be008bd2cced42bd8266723e9bffd1eb65886dfa612e22"
+    "sha256":  "9fecaea9d47950b5ab747b1acbd9caede956ef17ce16ef9e90ce959b1090b014"
 }
